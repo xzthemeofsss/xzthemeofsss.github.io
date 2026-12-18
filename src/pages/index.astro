@@ -18,16 +18,20 @@ const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
     <p class="featured-desc">整理了 8 个日常顺手的 Agent 开发工具，带产品实拍与交互演示。</p>
   </a>
 
-  <div class="section-label">文章</div>
-  <ul class="post-list">
-    {posts.map((post) => (
-      <li class="post-item">
-        <a class="post-link" href={`/posts/${post.id}/`}>
-          <time class="post-date" datetime={fmtDate(post.data.date)}>{fmtDate(post.data.date)}</time>
-          <span class="post-title">{post.data.title}</span>
-          <p class="post-desc">{post.data.description}</p>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {posts.length > 0 && (
+    <>
+      <div class="section-label">文章</div>
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-item">
+            <a class="post-link" href={`/posts/${post.id}/`}>
+              <time class="post-date" datetime={fmtDate(post.data.date)}>{fmtDate(post.data.date)}</time>
+              <span class="post-title">{post.data.title}</span>
+              <p class="post-desc">{post.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
 </BaseLayout>
