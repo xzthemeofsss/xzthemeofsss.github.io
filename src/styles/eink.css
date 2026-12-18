@@ -26,6 +26,7 @@
   --bg-dot-major: rgba(17, 17, 16, 0.078);
   --dot-rule: rgba(17, 17, 16, 0.24);
   --hairline: rgba(17, 17, 16, 0.12);
+  --nav-tint: #eaeae3;
   --surface: #fafaf7;
   --surface-2: #ecece6;
   --well: #fdfdfb;
@@ -58,6 +59,7 @@
   --bg-dot-major: rgba(240, 240, 232, 0.072);
   --dot-rule: rgba(240, 240, 232, 0.24);
   --hairline: rgba(240, 240, 232, 0.12);
+  --nav-tint: #191916;
   --surface: #191917;
   --surface-2: #21211e;
   --well: #151513;
@@ -106,7 +108,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--bg);
+  background-color: var(--nav-tint);
   background-image:
     radial-gradient(circle, var(--bg-dot-major) 0.9px, transparent 1px),
     radial-gradient(circle, var(--bg-dot) 0.75px, transparent 0.85px);
@@ -493,11 +495,18 @@ body {
 
 /* Footer */
 .site-footer {
+  width: 100%;
+  background-color: var(--nav-tint);
+  background-image:
+    radial-gradient(circle, var(--bg-dot-major) 0.9px, transparent 1px),
+    radial-gradient(circle, var(--bg-dot) 0.75px, transparent 0.85px);
+  background-size: 24px 24px, 8px 8px;
+}
+.site-footer-inner {
   max-width: 780px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px 24px 36px;
-  border-top: 1px solid var(--hairline);
+  padding: 20px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1099,7 +1108,7 @@ body {
 @media (max-width: 680px) {
   .top-nav-inner { padding: 12px 16px; }
   .shell { padding: 36px 16px 76px; }
-  .site-footer { padding: 18px 16px 28px; }
+  .site-footer-inner { padding: 18px 16px; }
   .post-link { grid-template-columns: 1fr; gap: 6px; padding: 16px 8px; margin: 0 -8px; }
   .post-side { flex-direction: row; align-items: center; gap: 10px; padding-top: 0; }
   .as-grid, .pl-grid, .sb-workbench, .gs-layout, .tbls-grid, .fm-grid { grid-template-columns: 1fr; }
