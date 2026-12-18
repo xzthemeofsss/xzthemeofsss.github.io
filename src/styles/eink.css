@@ -93,13 +93,30 @@ body {
   gap: 14px;
 }
 .brand {
-  font-family: var(--serif);
-  font-size: 19px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 10px;
   color: var(--ink);
   text-decoration: none;
-  letter-spacing: -0.02em;
   white-space: nowrap;
+  padding: 2px 0;
+  transition: opacity 0.15s ease;
+}
+.brand:hover {
+  opacity: 0.78;
+}
+.brand-matrix {
+  display: block;
+  flex-shrink: 0;
+}
+.brand-unit {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  line-height: 1;
+  padding-bottom: 1px;
+  letter-spacing: 0.01em;
 }
 .theme-icon-btn {
   appearance: none;

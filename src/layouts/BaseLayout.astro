@@ -8,6 +8,28 @@ interface Props {
 }
 
 const { title, description = '个人博客', markdownUrl } = Astro.props;
+
+const dotGlyphs: Record<string, string[]> = {
+  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+  '.': ['00', '00', '00', '00', '00', '11', '11'],
+  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+};
+
+const brandDots: { cx: number; cy: number; on: boolean }[] = [];
+let ox = 1.5;
+for (const ch of ['9', '.', '8']) {
+  const g = dotGlyphs[ch];
+  for (let r = 0; r < g.length; r++) {
+    for (let c = 0; c < g[r].length; c++) {
+      brandDots.push({
+        cx: ox + c * 3,
+        cy: 1.5 + r * 3,
+        on: g[r][c] === '1',
+      });
+    }
+  }
+  ox += g[0].length * 3 + 3;
+}
 ---
 
 <!DOCTYPE html>
@@ -17,7 +39,8 @@ const { title, description = '个人博客', markdownUrl } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="alternate" type="application/rss+xml" title="9.8 RSS" href="/rss.xml" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="9.8 m/s² RSS" href="/rss.xml" />
   <link rel="describedby" type="text/markdown" href="/llms.txt" />
   {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
   <script is:inline>
@@ -34,7 +57,20 @@ const { title, description = '个人博客', markdownUrl } = Astro.props;
 <body>
   <nav class="top-nav" aria-label="顶部导航">
     <div class="top-nav-inner">
-      <a class="brand" href="/">9.8</a>
+      <a class="brand" href="/" aria-label="9.8 m/s²">
+        <svg class="brand-matrix" viewBox="0 0 42 21" width="42" height="21" aria-hidden="true">
+          {brandDots.map((d) => (
+            <circle
+              cx={d.cx}
+              cy={d.cy}
+              r={d.on ? 1.15 : 0.85}
+              fill="currentColor"
+              opacity={d.on ? undefined : 0.13}
+            />
+          ))}
+        </svg>
+        <span class="brand-unit" aria-hidden="true">m/s²</span>
+      </a>
       <button class="theme-icon-btn" id="eink-toggle" type="button" aria-label="切换明暗模式" title="切换明暗模式">
         <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16.5 11.8A6.8 6.8 0 0 1 8.2 3.5a6.8 6.8 0 1 0 8.3 8.3Z" />
@@ -52,7 +88,7 @@ const { title, description = '个人博客', markdownUrl } = Astro.props;
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 9.8</span>
+    <span>© 2026 9.8 m/s²</span>
     <div class="footer-links">
       <a href="/llms.txt">llms.txt</a>
       <a href="/rss.xml">RSS</a>
