@@ -637,7 +637,7 @@ body {
 }
 .btn:hover:not(:disabled) { background: var(--surface-2); }
 .btn.primary { background: var(--ink); color: var(--inv-ink); border-color: var(--ink); }
-.btn.primary:hover:not(:disabled) { opacity: 0.88; }
+.btn.primary:hover:not(:disabled) { background: var(--ink); color: var(--inv-ink); opacity: 0.86; }
 .btn.active-seg { background: var(--surface-2); color: var(--ink); border: 1.5px dashed var(--bd-strong); font-weight: 700; }
 .btn:disabled { opacity: 0.38; cursor: not-allowed; }
 
@@ -719,21 +719,97 @@ body {
 }
 
 /* 02 Portless */
-.pl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pl-browser { margin-bottom: 12px; }
+.pl-tabbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--bd-strong);
+}
+.pl-tab {
+  appearance: none;
+  border: none;
+  border-right: 1px solid var(--bd);
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 10px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pl-tab:last-child { border-right: none; }
+.pl-tab:hover { color: var(--ink); }
+.pl-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+.pl-tab.is-bad { text-decoration: line-through; }
+.pl-tab.active.is-bad { text-decoration: none; }
+.pl-addr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px dashed var(--bd);
+  background: var(--surface);
+}
 .url-bar {
-  font-family: var(--mono); font-size: 11.5px; font-weight: 650; padding: 6px 10px;
-  border-radius: var(--r-win); border: 1px solid var(--bd); background: var(--well); color: var(--ink);
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 5px 10px;
+  border-radius: var(--r-win);
+  border: 1px solid var(--bd);
+  background: var(--well);
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.url-bar.ok { border: 1.5px solid var(--ink); background: var(--surface-2); color: var(--ink); }
-.pl-screen {
-  border: 1px solid var(--bd); border-radius: var(--r-win); padding: 13px 11px; min-height: 76px;
-  display: flex; flex-direction: column; justify-content: center; gap: 3px; background: var(--well); color: var(--ink);
+.url-bar.ok { border: 1.5px solid var(--ink); background: var(--surface-2); }
+.pl-viewport {
+  padding: 16px 14px;
+  min-height: 78px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  background: var(--well);
+  color: var(--ink);
 }
-.pl-screen.err { background: var(--ink); border-color: var(--ink); color: var(--inv-ink); }
-.pl-screen.warn { background: var(--surface-2); border: 1.5px dashed var(--ink); color: var(--ink); }
-.pl-screen-title { font-size: 13px; font-weight: 700; }
-.pl-screen-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
-.pl-screen.err .pl-screen-sub { color: var(--inv-ink); opacity: 0.82; }
+.pl-viewport.err { background: var(--ink); color: var(--inv-ink); }
+.pl-viewport.warn { background: var(--surface-2); border-top: 1.5px dashed var(--ink); }
+.pl-screen-title { font-size: 13.5px; font-weight: 700; }
+.pl-screen-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-3); line-height: 1.5; }
+.pl-viewport.err .pl-screen-sub { color: var(--inv-ink); opacity: 0.85; }
+.pl-procs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.pl-proc-label { font-weight: 700; color: var(--ink-2); }
+.pl-proc-chip {
+  padding: 2px 7px;
+  border: 1px dashed var(--bd);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.pl-proc-chip b { color: var(--ink); font-weight: 700; }
 
 /* 03 Worktree Cleaner */
 .disk-bar-wrap { width: 86px; height: 7px; background: var(--well); border: 1px solid var(--bd-strong); border-radius: 1px; overflow: hidden; }

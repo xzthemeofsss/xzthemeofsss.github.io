@@ -99,47 +99,31 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t2">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>点击重启服务</span>
+        <span class="demo-hint"><i class="live-dot"></i>切标签、点重启看对比</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
           <div class="ctrl-group">
-            <button class="btn primary" id="pl-restart" type="button">重启 fix/login 服务</button>
-            <button class="btn" id="pl-stop" type="button">停服注销</button>
-            <button class="btn" id="pl-reset" type="button">重置</button>
+            <button class="btn active-seg" id="pl-mode-old" type="button">① 传统端口</button>
+            <button class="btn" id="pl-mode-new" type="button">② 开启 Portless</button>
           </div>
-          <span class="status-pill ok" id="pl-badge">底层端口 :52596</span>
+          <button class="btn primary" id="pl-restart" type="button">重启 3 个分支服务</button>
         </div>
-        <div class="pl-grid">
-          <div class="mac-win">
-            <div class="mac-bar">
-              <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
-              <span class="mac-title">传统端口</span>
-              <span class="status-pill ok" id="pl-old-st">200 OK</span>
-            </div>
-            <div class="mac-body">
-              <div class="url-bar">http://localhost:52596</div>
-              <div class="pl-screen ok" id="pl-old-screen">
-                <div class="pl-screen-title">页面正常</div>
-                <div class="pl-screen-sub">绑定旧端口 52596</div>
-              </div>
-            </div>
+
+        <div class="mac-win pl-browser">
+          <div class="pl-tabbar" id="pl-tabs" role="tablist">
+            <button class="pl-tab active" data-tab="0" type="button"></button>
+            <button class="pl-tab" data-tab="1" type="button"></button>
+            <button class="pl-tab" data-tab="2" type="button"></button>
           </div>
-          <div class="mac-win">
-            <div class="mac-bar">
-              <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
-              <span class="mac-title">Portless 代理</span>
-              <span class="status-pill ok" id="pl-new-st">200 OK</span>
-            </div>
-            <div class="mac-body">
-              <div class="url-bar ok">https://login.app.localhost</div>
-              <div class="pl-screen ok" id="pl-new-screen">
-                <div class="pl-screen-title">页面正常 · 域名不变</div>
-                <div class="pl-screen-sub">login.app.localhost → :52596</div>
-              </div>
-            </div>
+          <div class="pl-addr-row">
+            <div class="url-bar" id="pl-url">http://localhost:3000</div>
+            <span class="status-pill ok" id="pl-st">200 OK</span>
           </div>
+          <div class="pl-viewport" id="pl-screen"></div>
         </div>
+
+        <div class="pl-procs" id="pl-procs"></div>
       </div>
       <figcaption class="demo-foot">
         <span class="cmd-inline"><code>{t2.command}</code><button class="mini-copy" data-copy={t2.copyText} type="button">{t2.copyLabel}</button></span>
@@ -618,37 +602,126 @@ const t6 = byId.t6;
   resetAs();
 
   // 02 Portless
-  var plCount = 0, plPort = 52596;
-  var plBadge = document.getElementById('pl-badge');
-  var plOldSt = document.getElementById('pl-old-st');
-  var plNewSt = document.getElementById('pl-new-st');
-  var plOldScr = document.getElementById('pl-old-screen');
-  var plNewScr = document.getElementById('pl-new-screen');
+  var plUsePortless = false;
+  var plActiveTab = 1;
+  var plRestarted = 0;
+  var plBranches = [
+    { name: 'main', page: '首页看板', host: 'main.app.localhost', initPort: 3000 },
+    { name: 'feat/pay', page: '支付结算页', host: 'pay.app.localhost', initPort: 3001 },
+    { name: 'fix/login', page: '登录弹窗修复', host: 'login.app.localhost', initPort: 3002 },
+  ];
+  var plLivePorts = [3000, 3001, 3002];
+  var plShuffles = [
+    [3001, 3003, 3000],
+    [3002, 3000, 3004],
+    [3003, 3002, 3001],
+  ];
+
+  var plBtnOld = document.getElementById('pl-mode-old');
+  var plBtnNew = document.getElementById('pl-mode-new');
+  var plTabBtns = document.querySelectorAll('#pl-tabs .pl-tab');
+  var plUrl = document.getElementById('pl-url');
+  var plSt = document.getElementById('pl-st');
+  var plScr = document.getElementById('pl-screen');
+  var plProcs = document.getElementById('pl-procs');
+
+  function renderPortless() {
+    plBtnOld.classList.toggle('active-seg', !plUsePortless);
+    plBtnNew.classList.toggle('active-seg', plUsePortless);
+
+    plTabBtns.forEach(function (btn, i) {
+      var b = plBranches[i];
+      btn.classList.toggle('active', i === plActiveTab);
+      if (plUsePortless) {
+        btn.textContent = b.host;
+        btn.classList.remove('is-bad');
+      } else {
+        var holder = plLivePorts.indexOf(b.initPort);
+        var mark = holder === -1 ? ' ×' : holder !== i ? ' !' : '';
+        btn.textContent = 'localhost:' + b.initPort + mark;
+        btn.classList.toggle('is-bad', holder !== i);
+      }
+    });
+
+    var cur = plBranches[plActiveTab];
+    if (plUsePortless) {
+      var p = plLivePorts[plActiveTab];
+      plUrl.className = 'url-bar ok';
+      plUrl.textContent = 'https://' + cur.host;
+      plSt.className = 'status-pill ok';
+      plSt.textContent = '200 OK';
+      plScr.className = 'pl-viewport ok';
+      plScr.innerHTML =
+        '<div class="pl-screen-title">' + cur.name + ' · ' + cur.page + '</div>' +
+        '<div class="pl-screen-sub">' +
+        (plRestarted > 0
+          ? '已重启 #' + plRestarted + ' · 代理自动指向新端口 :' + p + '，域名不变、分支不串'
+          : '域名直接标明分支 · 代理转发 → :' + p + ' · Cookie 独立隔离') +
+        '</div>';
+    } else {
+      var fixedPort = cur.initPort;
+      var actualIdx = plLivePorts.indexOf(fixedPort);
+      plUrl.className = 'url-bar';
+      plUrl.textContent = 'http://localhost:' + fixedPort;
+      if (actualIdx === plActiveTab) {
+        plSt.className = 'status-pill ok';
+        plSt.textContent = '200 OK';
+        plScr.className = 'pl-viewport';
+        plScr.innerHTML =
+          '<div class="pl-screen-title">' + cur.name + ' · ' + cur.page + '</div>' +
+          '<div class="pl-screen-sub">标签只显示 :' + fixedPort + '，分不清对应哪个分支 · 点「重启 3 个分支服务」试试</div>';
+      } else if (actualIdx === -1) {
+        plSt.className = 'status-pill err';
+        plSt.textContent = 'ERR_CONN_REFUSED';
+        plScr.className = 'pl-viewport err';
+        plScr.innerHTML =
+          '<div class="pl-screen-title">无法访问 localhost:' + fixedPort + '</div>' +
+          '<div class="pl-screen-sub">' + cur.name + ' 重启后漂移到 :' + plLivePorts[plActiveTab] + '，这个旧标签直接报废</div>';
+      } else {
+        var hijacker = plBranches[actualIdx];
+        plSt.className = 'status-pill warn';
+        plSt.textContent = '串分支了';
+        plScr.className = 'pl-viewport warn';
+        plScr.innerHTML =
+          '<div class="pl-screen-title">串分支！当前渲染的是 ' + hijacker.name + '（' + hijacker.page + '）</div>' +
+          '<div class="pl-screen-sub">这个标签原本开的是 ' + cur.name + '，重启后 :' + fixedPort + ' 被 ' + hijacker.name + ' 抢占，' + cur.name + ' 漂移到了 :' + plLivePorts[plActiveTab] + '</div>';
+      }
+    }
+
+    plProcs.innerHTML =
+      '<span class="pl-proc-label">后台进程</span>' +
+      plBranches.map(function (b, i) {
+        var port = plLivePorts[i];
+        return '<span class="pl-proc-chip">' + b.name + ' <b>:' + port + '</b></span>';
+      }).join('');
+  }
+
+  plBtnOld.addEventListener('click', function () {
+    plUsePortless = false;
+    plLivePorts = plRestarted > 0 ? plShuffles[(plRestarted - 1) % plShuffles.length].slice() : [3000, 3001, 3002];
+    renderPortless();
+  });
+  plBtnNew.addEventListener('click', function () {
+    plUsePortless = true;
+    plLivePorts = plBranches.map(function () { return 41000 + Math.floor(Math.random() * 18000); });
+    renderPortless();
+  });
+  plTabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      plActiveTab = Number(btn.getAttribute('data-tab'));
+      renderPortless();
+    });
+  });
   document.getElementById('pl-restart').addEventListener('click', function () {
-    plCount++; plPort = 41000 + Math.floor(Math.random() * 19000);
-    plBadge.className = 'status-pill ok'; plBadge.textContent = '重启 #' + plCount + ' · 新端口 :' + plPort;
-    plOldSt.className = 'status-pill err'; plOldSt.textContent = 'ERR_CONN_REFUSED';
-    plOldScr.className = 'pl-screen err';
-    plOldScr.innerHTML = '<div class="pl-screen-title">无法访问此网站</div><div class="pl-screen-sub">已漂移到 :' + plPort + '，旧标签报废</div>';
-    plNewSt.className = 'status-pill ok'; plNewSt.textContent = '200 OK';
-    plNewScr.className = 'pl-screen ok';
-    plNewScr.innerHTML = '<div class="pl-screen-title">页面正常 · 域名不变</div><div class="pl-screen-sub">login.app.localhost → :' + plPort + '</div>';
+    plRestarted++;
+    if (plUsePortless) {
+      plLivePorts = plBranches.map(function () { return 41000 + Math.floor(Math.random() * 18000); });
+    } else {
+      plLivePorts = plShuffles[(plRestarted - 1) % plShuffles.length].slice();
+    }
+    renderPortless();
   });
-  document.getElementById('pl-stop').addEventListener('click', function () {
-    plBadge.className = 'status-pill warn'; plBadge.textContent = '已停服注销';
-    plOldSt.className = 'status-pill err'; plOldSt.textContent = '已停止';
-    plOldScr.className = 'pl-screen err'; plOldScr.innerHTML = '<div class="pl-screen-title">进程退出</div><div class="pl-screen-sub">端口已释放</div>';
-    plNewSt.className = 'status-pill warn'; plNewSt.textContent = '404 已注销';
-    plNewScr.className = 'pl-screen warn'; plNewScr.innerHTML = '<div class="pl-screen-title">路由已清理</div><div class="pl-screen-sub">login.app.localhost 已注销</div>';
-  });
-  document.getElementById('pl-reset').addEventListener('click', function () {
-    plCount = 0; plPort = 52596;
-    plBadge.className = 'status-pill ok'; plBadge.textContent = '底层端口 :52596';
-    plOldSt.className = 'status-pill ok'; plOldSt.textContent = '200 OK';
-    plOldScr.className = 'pl-screen ok'; plOldScr.innerHTML = '<div class="pl-screen-title">页面正常</div><div class="pl-screen-sub">绑定旧端口 52596</div>';
-    plNewSt.className = 'status-pill ok'; plNewSt.textContent = '200 OK';
-    plNewScr.className = 'pl-screen ok'; plNewScr.innerHTML = '<div class="pl-screen-title">页面正常 · 域名不变</div><div class="pl-screen-sub">login.app.localhost → :52596</div>';
-  });
+  renderPortless();
 
   // 03 Worktree Cleaner
   function wtInit() {
