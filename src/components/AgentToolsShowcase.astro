@@ -200,19 +200,31 @@ const t6 = byId.t6;
       <div class="demo-body">
         <div class="fm-grid">
           <div class="fm-agents">
-            <div class="fm-select-box">
-              <label class="fm-label" for="fm-a">Agent A（Worktree A）</label>
-              <select class="fm-select" id="fm-a">
-                <option value="replace_pay" selected>替换 PaymentService 为 StripePaymentService</option>
-                <option value="fix_ui">调整首页卡片圆角与间距</option>
-              </select>
+            <div class="fm-select-box" role="radiogroup" aria-label="Agent A 任务">
+              <div class="fm-label">Agent A（Worktree A）</div>
+              <div class="fm-opts" id="fm-a">
+                <button class="fm-opt active" type="button" role="radio" aria-checked="true" data-val="replace_pay">
+                  <i class="fm-radio" aria-hidden="true"></i>
+                  <span>替换 PaymentService 为 StripePaymentService</span>
+                </button>
+                <button class="fm-opt" type="button" role="radio" aria-checked="false" data-val="fix_ui">
+                  <i class="fm-radio" aria-hidden="true"></i>
+                  <span>调整首页卡片圆角与间距</span>
+                </button>
+              </div>
             </div>
-            <div class="fm-select-box">
-              <label class="fm-label" for="fm-b">Agent B（Worktree B）</label>
-              <select class="fm-select" id="fm-b">
-                <option value="extend_pay" selected>给 PaymentService 新增 PayPal 字段</option>
-                <option value="add_export">新增报表导出 CSV 接口</option>
-              </select>
+            <div class="fm-select-box" role="radiogroup" aria-label="Agent B 任务">
+              <div class="fm-label">Agent B（Worktree B）</div>
+              <div class="fm-opts" id="fm-b">
+                <button class="fm-opt active" type="button" role="radio" aria-checked="true" data-val="extend_pay">
+                  <i class="fm-radio" aria-hidden="true"></i>
+                  <span>给 PaymentService 新增 PayPal 字段</span>
+                </button>
+                <button class="fm-opt" type="button" role="radio" aria-checked="false" data-val="add_export">
+                  <i class="fm-radio" aria-hidden="true"></i>
+                  <span>新增报表导出 CSV 接口</span>
+                </button>
+              </div>
             </div>
           </div>
           <div class="mac-win dark-win">
@@ -772,18 +784,33 @@ const t6 = byId.t6;
   renderWt();
 
   // 04 Foremerge
-  var fmA = document.getElementById('fm-a');
-  var fmB = document.getElementById('fm-b');
+  var fmValA = 'replace_pay';
+  var fmValB = 'extend_pay';
+  var fmGroupA = document.getElementById('fm-a');
+  var fmGroupB = document.getElementById('fm-b');
   var fmTerm = document.getElementById('fm-term');
+  function bindFmGroup(group, onChange) {
+    group.querySelectorAll('.fm-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        group.querySelectorAll('.fm-opt').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+        onChange(btn.getAttribute('data-val'));
+        renderFm();
+      });
+    });
+  }
   function renderFm() {
-    if (fmA.value === 'replace_pay' && fmB.value === 'extend_pay') {
+    if (fmValA === 'replace_pay' && fmValB === 'extend_pay') {
       fmTerm.innerHTML = '<span class="fm-dim">$ foremerge --json conflicts check</span>\n{\n  "kind": "destructive_vs_additive",\n  "severity": <span class="fm-high">"HIGH"</span>,\n  "scope": "symbol:PaymentService",\n  "suggestion": "先对齐 PaymentProvider 契约再各自并行写码。"\n}\n<span class="fm-ok">✓ worktree-a dirty: no  ✓ worktree-b dirty: no</span>';
     } else {
       fmTerm.innerHTML = '<span class="fm-dim">$ foremerge --json conflicts check</span>\n{\n  "conflicts": [],\n  "status": <span class="fm-ok">"CLEAR"</span>\n}';
     }
   }
-  fmA.addEventListener('change', renderFm);
-  fmB.addEventListener('change', renderFm);
+  bindFmGroup(fmGroupA, function (v) { fmValA = v; });
+  bindFmGroup(fmGroupB, function (v) { fmValB = v; });
   renderFm();
 
   // 05 Storybook + axe-core
