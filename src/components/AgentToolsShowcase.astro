@@ -14,8 +14,13 @@ const t6 = byId.t6;
 ---
 
 <div class="tools-showcase">
+  <div class="tag-filter-bar" id="tag-filter-bar" hidden>
+    <span class="tag-filter-label" id="tag-filter-label"></span>
+    <button class="tag-filter-clear" id="tag-filter-clear" type="button">显示全部 8 个</button>
+  </div>
+
   {/* 01 Agent Screen */}
-  <section class="tool-entry" id={t1.id}>
+  <section class="tool-entry" id={t1.id} data-tags={t1.tags.join(',')}>
     <div class="tool-head">
       <div class="tool-top">
         <div class="tool-top-left">
@@ -25,6 +30,7 @@ const t6 = byId.t6;
         <a class="tool-ext" href={t1.url} target="_blank" rel="noopener">{t1.linkLabel} ↗</a>
       </div>
       <p class="tool-desc">{t1.description}</p>
+      <div class="tool-tags">{t1.tags.map((tag) => <button class="tool-tag" type="button" data-tag={tag}>#{tag}</button>)}</div>
     </div>
     <div class="shot-plate">
       <div class="shot-stage dark">
@@ -82,7 +88,7 @@ const t6 = byId.t6;
   </section>
 
   {/* 02 Portless */}
-  <section class="tool-entry" id={t2.id}>
+  <section class="tool-entry" id={t2.id} data-tags={t2.tags.join(',')}>
     <div class="tool-head">
       <div class="tool-top">
         <div class="tool-top-left">
@@ -92,6 +98,7 @@ const t6 = byId.t6;
         <a class="tool-ext" href={t2.url} target="_blank" rel="noopener">{t2.linkLabel} ↗</a>
       </div>
       <p class="tool-desc">{t2.description}</p>
+      <div class="tool-tags">{t2.tags.map((tag) => <button class="tool-tag" type="button" data-tag={tag}>#{tag}</button>)}</div>
     </div>
     <div class="shot-plate">
       <div class="shot-stage">
@@ -133,7 +140,7 @@ const t6 = byId.t6;
   </section>
 
   {/* 03 Worktree Cleaner */}
-  <section class="tool-entry" id={t7.id}>
+  <section class="tool-entry" id={t7.id} data-tags={t7.tags.join(',')}>
     <div class="tool-head">
       <div class="tool-top">
         <div class="tool-top-left">
@@ -143,6 +150,7 @@ const t6 = byId.t6;
         <a class="tool-ext" href={t7.url} target="_blank" rel="noopener">{t7.linkLabel} ↗</a>
       </div>
       <p class="tool-desc">{t7.description}</p>
+      <div class="tool-tags">{t7.tags.map((tag) => <button class="tool-tag" type="button" data-tag={tag}>#{tag}</button>)}</div>
     </div>
     <div class="shot-plate">
       <div class="shot-stage">
@@ -178,7 +186,7 @@ const t6 = byId.t6;
   </section>
 
   {/* 04 Foremerge */}
-  <section class="tool-entry" id={t8.id}>
+  <section class="tool-entry" id={t8.id} data-tags={t8.tags.join(',')}>
     <div class="tool-head">
       <div class="tool-top">
         <div class="tool-top-left">
@@ -188,6 +196,7 @@ const t6 = byId.t6;
         <a class="tool-ext" href={t8.url} target="_blank" rel="noopener">{t8.linkLabel} ↗</a>
       </div>
       <p class="tool-desc">{t8.description}</p>
+      <div class="tool-tags">{t8.tags.map((tag) => <button class="tool-tag" type="button" data-tag={tag}>#{tag}</button>)}</div>
     </div>
     <div class="shot-plate">
       <div class="shot-stage dark">
@@ -245,7 +254,7 @@ const t6 = byId.t6;
   </section>
 
   {/* 05 Storybook + axe-core */}
-  <section class="tool-entry" id={t3.id}>
+  <section class="tool-entry" id={t3.id} data-tags={t3.tags.join(',')}>
     <div class="tool-head">
       <div class="tool-top">
         <div class="tool-top-left">
@@ -255,6 +264,7 @@ const t6 = byId.t6;
         <a class="tool-ext" href={t3.url} target="_blank" rel="noopener">{t3.linkLabel} ↗</a>
       </div>
       <p class="tool-desc">{t3.description}</p>
+      <div class="tool-tags">{t3.tags.map((tag) => <button class="tool-tag" type="button" data-tag={tag}>#{tag}</button>)}</div>
     </div>
     <div class="shot-plate">
       <div class="shot-stage">
@@ -302,7 +312,7 @@ const t6 = byId.t6;
   </section>
 
   {/* 06 Playwright */}
-  <section class="tool-entry" id={t4.id}>
+  <section class="tool-entry" id={t4.id} data-tags={t4.tags.join(',')}>
     <div class="tool-head">
       <div class="tool-top">
         <div class="tool-top-left">
@@ -312,6 +322,7 @@ const t6 = byId.t6;
         <a class="tool-ext" href={t4.url} target="_blank" rel="noopener">{t4.linkLabel} ↗</a>
       </div>
       <p class="tool-desc">{t4.description}</p>
+      <div class="tool-tags">{t4.tags.map((tag) => <button class="tool-tag" type="button" data-tag={tag}>#{tag}</button>)}</div>
     </div>
     <div class="shot-plate">
       <div class="shot-stage dark">
@@ -371,7 +382,7 @@ const t6 = byId.t6;
   </section>
 
   {/* 07 git-spice */}
-  <section class="tool-entry" id={t5.id}>
+  <section class="tool-entry" id={t5.id} data-tags={t5.tags.join(',')}>
     <div class="tool-head">
       <div class="tool-top">
         <div class="tool-top-left">
@@ -381,6 +392,7 @@ const t6 = byId.t6;
         <a class="tool-ext" href={t5.url} target="_blank" rel="noopener">{t5.linkLabel} ↗</a>
       </div>
       <p class="tool-desc">{t5.description}</p>
+      <div class="tool-tags">{t5.tags.map((tag) => <button class="tool-tag" type="button" data-tag={tag}>#{tag}</button>)}</div>
     </div>
     <div class="shot-plate">
       <div class="shot-stage dark">
@@ -415,7 +427,7 @@ const t6 = byId.t6;
   </section>
 
   {/* 08 tbls */}
-  <section class="tool-entry" id={t6.id}>
+  <section class="tool-entry" id={t6.id} data-tags={t6.tags.join(',')}>
     <div class="tool-head">
       <div class="tool-top">
         <div class="tool-top-left">
@@ -425,6 +437,7 @@ const t6 = byId.t6;
         <a class="tool-ext" href={t6.url} target="_blank" rel="noopener">{t6.linkLabel} ↗</a>
       </div>
       <p class="tool-desc">{t6.description}</p>
+      <div class="tool-tags">{t6.tags.map((tag) => <button class="tool-tag" type="button" data-tag={tag}>#{tag}</button>)}</div>
     </div>
     <div class="shot-plate">
       <div class="shot-stage">
@@ -489,6 +502,45 @@ const t6 = byId.t6;
       }
     });
   });
+
+  // Clickable #tag filter
+  var activeTag = '';
+  var tagBar = document.getElementById('tag-filter-bar');
+  var tagLabel = document.getElementById('tag-filter-label');
+  var tagClear = document.getElementById('tag-filter-clear');
+  var toolSections = document.querySelectorAll('.tool-entry[data-tags]');
+  var allTagBtns = document.querySelectorAll('.tool-tag[data-tag]');
+
+  function applyTagFilter(tag) {
+    activeTag = activeTag === tag ? '' : tag;
+    var count = 0;
+    toolSections.forEach(function (sec) {
+      var list = (sec.getAttribute('data-tags') || '').split(',');
+      var show = !activeTag || list.indexOf(activeTag) !== -1;
+      sec.hidden = !show;
+      if (show) count++;
+    });
+    allTagBtns.forEach(function (btn) {
+      var on = !!activeTag && btn.getAttribute('data-tag') === activeTag;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    tagBar.hidden = !activeTag;
+    if (activeTag) {
+      tagLabel.textContent = '筛选 #' + activeTag + '（' + count + ' 个）';
+    }
+  }
+  allTagBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTagFilter(btn.getAttribute('data-tag'));
+    });
+  });
+  if (tagClear) {
+    tagClear.addEventListener('click', function () {
+      activeTag = '';
+      applyTagFilter('');
+    });
+  }
 
   // 01 Agent Screen (reactive while typing!)
   var asVirtual = false, asRunning = false, asTimers = [], asKeyCount = 0;

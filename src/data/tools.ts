@@ -3,6 +3,7 @@ export interface AgentTool {
   num: string;
   chapter: 'parallel' | 'frontend' | 'review';
   name: string;
+  tags: string[];
   linkLabel: string;
   url: string;
   description: string;
@@ -26,6 +27,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     num: '01',
     chapter: 'parallel',
     name: 'Agent Screen',
+    tags: ['macOS', '虚拟屏', 'MCP'],
     linkLabel: 'GitHub',
     url: 'https://github.com/Fanzzzd/agent-screen',
     description: '给 Claude、Codex 分配一块独立的 macOS 虚拟屏，在后台操作桌面应用，不抢鼠标键盘。',
@@ -41,6 +43,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     num: '02',
     chapter: 'parallel',
     name: 'Portless',
+    tags: ['本地代理', '多分支', 'CLI'],
     linkLabel: 'portless.sh',
     url: 'https://portless.sh/',
     description: '本地反向代理 CLI，把容易冲突的 localhost 随机端口换成固定的 .localhost 域名，自带 HTTPS。',
@@ -56,6 +59,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     num: '03',
     chapter: 'parallel',
     name: 'Worktree Cleaner',
+    tags: ['macOS', 'Worktree', '清理'],
     linkLabel: 'GitHub',
     url: 'https://github.com/vincentbel/worktree-cleaner',
     description: 'macOS 原生 Git Worktree 清理工具，列出各仓库的 worktree 占用和合并状态，勾选就能删。',
@@ -71,6 +75,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     num: '04',
     chapter: 'parallel',
     name: 'Foremerge',
+    tags: ['多Agent', '冲突检查', 'MCP'],
     linkLabel: 'GitHub',
     url: 'https://github.com/naw103/foremerge',
     description: '多 Agent 改代码前的本地冲突检查 MCP，先互相声明要改的符号和意图，动手前拦住撞车。',
@@ -86,6 +91,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     num: '05',
     chapter: 'frontend',
     name: 'Storybook + axe-core',
+    tags: ['前端', '组件状态', '无障碍'],
     linkLabel: 'storybook.js.org',
     url: 'https://storybook.js.org/',
     description: '把组件的默认、骨架屏、空数据和暗色等状态拆成 Story 集中看，顺便用 axe-core 扫无障碍问题。',
@@ -101,6 +107,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     num: '06',
     chapter: 'frontend',
     name: 'Playwright 截图回归',
+    tags: ['前端', '视觉回归', '测试'],
     linkLabel: 'playwright.dev',
     url: 'https://playwright.dev/docs/test-snapshots',
     description: 'Playwright 自带的像素级截图对比，改完样式跑一遍就能抓出偏移和错位，不用调视觉模型。',
@@ -116,6 +123,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     num: '07',
     chapter: 'review',
     name: 'git-spice (gs)',
+    tags: ['Git', 'StackPR', 'CLI'],
     linkLabel: 'git-spice',
     url: 'https://abhinav.github.io/git-spice/',
     description: '堆叠 MR/PR 工具（支持 GitLab 和 GitHub），底层分支改完后一条 gs repo restack 自动顺着 rebase 上去。',
@@ -131,6 +139,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     num: '08',
     chapter: 'review',
     name: 'tbls',
+    tags: ['数据库', 'ER图', 'CI'],
     linkLabel: 'GitHub',
     url: 'https://github.com/k1LoW/tbls',
     description: '读建表 SQL 或直连数据库，自动出 Markdown 数据字典和 SVG ER 图，接进 CI 防止文档过期。',
@@ -157,6 +166,7 @@ export function renderToolsMarkdown(): string {
       '',
       t.description,
       '',
+      `- 标签：${t.tags.map((tag) => '#' + tag).join(' ')}`,
       `- 链接：${t.url}`,
       `- 常用命令 / 入口：\`${t.command}\``,
       ''
