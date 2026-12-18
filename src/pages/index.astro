@@ -8,30 +8,17 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<BaseLayout title="xzthemeofsss" description="个人技术笔记与 Agent 工具记录" markdownUrl="/llms.txt">
-  <div class="section-label">工具</div>
-  <a class="featured-card" href="/tools/">
-    <div class="featured-top">
-      <span class="featured-title">Agent 工具</span>
-      <span class="featured-arrow">进入 →</span>
-    </div>
-    <p class="featured-desc">整理了 8 个日常顺手的 Agent 开发工具，带产品实拍与交互演示。</p>
-  </a>
-
-  {posts.length > 0 && (
-    <>
-      <div class="section-label">文章</div>
-      <ul class="post-list">
-        {posts.map((post) => (
-          <li class="post-item">
-            <a class="post-link" href={`/posts/${post.id}/`}>
-              <time class="post-date" datetime={fmtDate(post.data.date)}>{fmtDate(post.data.date)}</time>
-              <span class="post-title">{post.data.title}</span>
-              <p class="post-desc">{post.data.description}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
+<BaseLayout title="xzthemeofsss" description="个人博客" markdownUrl="/llms.txt">
+  <div class="section-label">文章</div>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="post-item">
+        <a class="post-link" href={`/posts/${post.id}/`}>
+          <time class="post-date" datetime={fmtDate(post.data.date)}>{fmtDate(post.data.date)}</time>
+          <span class="post-title">{post.data.title}</span>
+          <p class="post-desc">{post.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
 </BaseLayout>

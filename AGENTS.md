@@ -4,10 +4,9 @@
 
 ## 目录结构
 
-- `src/content/posts/`：Markdown / MDX 博文（由 `src/content.config.ts` 的 Zod schema 校验）。
-- `src/data/tools.ts`：`/tools/` 专栏与 `/tools.md`、`/llms.txt` 的单一数据源。
-- `src/pages/tools.astro`：Agent 工具页（实拍图 + 交互模拟器）。
-- `src/pages/llms.txt.ts`、`src/pages/llms-full.txt.ts`、`src/pages/posts/[slug].md.ts`、`src/pages/tools.md.ts`：构建时自动生成的 Agent 纯文本接口。
+- `src/content/posts/`：所有文章（`.md` / `.mdx`，由 `src/content.config.ts` 的 Zod schema 校验）。
+- `src/components/AgentToolsShowcase.astro` 与 `src/data/tools.ts`：`Agent 工具` 一文的交互组件与数据源。
+- `src/pages/llms.txt.ts`、`src/pages/llms-full.txt.ts`、`src/pages/posts/[slug].md.ts`：构建时自动生成的 Agent 纯文本接口。
 - `public/images/tools/`：工具实拍 WebP 图。
 
 ## 新增文章

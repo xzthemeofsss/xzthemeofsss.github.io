@@ -199,6 +199,9 @@ body {
   color: var(--ink);
   border-bottom-color: var(--ink);
 }
+.tools-jump {
+  margin: -14px 0 32px;
+}
 
 /* Home & Archive Lists */
 .section-label {

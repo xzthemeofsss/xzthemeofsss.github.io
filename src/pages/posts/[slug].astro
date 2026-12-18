@@ -14,6 +14,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
 const mdUrl = `/posts/${post.id}.md`;
+const isShowcase = post.id === 'agent-tools';
 ---
 
 <BaseLayout
@@ -30,12 +31,12 @@ const mdUrl = `/posts/${post.id}.md`;
       <h1>{post.data.title}</h1>
     </header>
 
-    <div class="prose">
+    <div class={isShowcase ? 'post-body' : 'prose'}>
       <Content />
     </div>
 
     <footer class="article-foot">
-      <a href="/posts/">← 返回文章列表</a>
+      <a href="/">← 返回文章列表</a>
       <a href={mdUrl}>Markdown 原文 (.md)</a>
     </footer>
   </article>

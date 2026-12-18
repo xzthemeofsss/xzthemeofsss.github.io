@@ -8,16 +8,17 @@ export const GET: APIRoute = async ({ site }) => {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   const sections: string[] = [
-    `# xzthemeofsss — 全站纯文本合集`,
+    '# xzthemeofsss',
     `Source: ${base}`,
-    '',
-    '---',
-    '',
-    renderToolsMarkdown().trim(),
     '',
   ];
 
   for (const post of posts) {
+    const body =
+      post.id === 'agent-tools'
+        ? renderToolsMarkdown().replace(/^# Agent 工具\n+/, '').trim()
+        : (post.body ?? '').trim();
+
     sections.push(
       '---',
       '',
@@ -25,7 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
       `Date: ${post.data.date.toISOString().slice(0, 10)}`,
       `URL: ${base}/posts/${post.id}/`,
       '',
-      (post.body ?? '').trim(),
+      body,
       ''
     );
   }
