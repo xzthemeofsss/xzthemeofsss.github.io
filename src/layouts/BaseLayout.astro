@@ -8,8 +8,6 @@ interface Props {
 }
 
 const { title, description = '个人博客', markdownUrl } = Astro.props;
-const pathname = Astro.url.pathname;
-const isPosts = pathname === '/' || pathname.startsWith('/posts');
 ---
 
 <!DOCTYPE html>
@@ -19,7 +17,7 @@ const isPosts = pathname === '/' || pathname.startsWith('/posts');
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="alternate" type="application/rss+xml" title="xzthemeofsss RSS" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="9.8 RSS" href="/rss.xml" />
   <link rel="describedby" type="text/markdown" href="/llms.txt" />
   {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
   <script is:inline>
@@ -34,17 +32,18 @@ const isPosts = pathname === '/' || pathname.startsWith('/posts');
   </script>
 </head>
 <body>
-  <nav class="top-nav" aria-label="主导航">
+  <nav class="top-nav" aria-label="顶部导航">
     <div class="top-nav-inner">
-      <a class="brand" href="/">xzthemeofsss</a>
-      <div class="nav-right">
-        <div class="nav-links">
-          <a href="/" class={isPosts ? 'current' : undefined}>文章</a>
-        </div>
-        <button class="invert-btn" id="eink-toggle" type="button" aria-label="切换夜间反白">
-          <span class="invert-dot"></span><span id="eink-label">夜间反白</span>
-        </button>
-      </div>
+      <a class="brand" href="/">9.8</a>
+      <button class="theme-icon-btn" id="eink-toggle" type="button" aria-label="切换明暗模式" title="切换明暗模式">
+        <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16.5 11.8A6.8 6.8 0 0 1 8.2 3.5a6.8 6.8 0 1 0 8.3 8.3Z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.4" />
+          <path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1" />
+        </svg>
+      </button>
     </div>
   </nav>
 
@@ -53,7 +52,7 @@ const isPosts = pathname === '/' || pathname.startsWith('/posts');
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 xzthemeofsss</span>
+    <span>© 2026 9.8</span>
     <div class="footer-links">
       <a href="/llms.txt">llms.txt</a>
       <a href="/rss.xml">RSS</a>
@@ -66,18 +65,11 @@ const isPosts = pathname === '/' || pathname.startsWith('/posts');
   <script is:inline>
     (function () {
       var btn = document.getElementById('eink-toggle');
-      var label = document.getElementById('eink-label');
-      function syncLabel() {
-        var inv = document.documentElement.getAttribute('data-eink') === 'invert';
-        if (label) label.textContent = inv ? '日间纸墨' : '夜间反白';
-      }
-      syncLabel();
       if (btn) {
         btn.addEventListener('click', function () {
           var next = document.documentElement.getAttribute('data-eink') === 'invert' ? 'paper' : 'invert';
           document.documentElement.setAttribute('data-eink', next);
           try { localStorage.setItem('eink-mode', next); } catch (e) {}
-          syncLabel();
         });
       }
     })();

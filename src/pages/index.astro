@@ -8,7 +8,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<BaseLayout title="xzthemeofsss" description="个人博客" markdownUrl="/llms.txt">
+<BaseLayout title="9.8" description="个人博客" markdownUrl="/llms.txt">
   <div class="section-label">文章</div>
   <ul class="post-list">
     {posts.map((post) => (

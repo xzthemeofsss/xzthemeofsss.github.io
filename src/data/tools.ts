@@ -147,23 +147,20 @@ export function renderToolsMarkdown(): string {
   const lines: string[] = [
     '# Agent 工具',
     '',
-    '日常顺手的 8 个 Agent 开发工具。',
+    '整理了 8 个日常顺手的 Agent 开发工具。',
     '',
   ];
 
-  for (const ch of CHAPTERS) {
-    lines.push(`## ${ch.title}`, '');
-    for (const t of AGENT_TOOLS.filter((item) => item.chapter === ch.id)) {
-      lines.push(
-        `### ${t.num}. ${t.name}`,
-        '',
-        t.description,
-        '',
-        `- 链接：${t.url}`,
-        `- 常用命令 / 入口：\`${t.command}\``,
-        ''
-      );
-    }
+  for (const t of AGENT_TOOLS) {
+    lines.push(
+      `## ${t.num}. ${t.name}`,
+      '',
+      t.description,
+      '',
+      `- 链接：${t.url}`,
+      `- 常用命令 / 入口：\`${t.command}\``,
+      ''
+    );
   }
 
   return lines.join('\n');

@@ -1,5 +1,5 @@
 ---
-import { AGENT_TOOLS, CHAPTERS } from '../data/tools';
+import { AGENT_TOOLS } from '../data/tools';
 
 const byId = Object.fromEntries(AGENT_TOOLS.map((t) => [t.id, t]));
 const t1 = byId.t1;
@@ -12,15 +12,7 @@ const t5 = byId.t5;
 const t6 = byId.t6;
 ---
 
-<nav class="sub-jump tools-jump" aria-label="章节跳转">
-  {CHAPTERS.map((ch) => (
-    <a href={`#${ch.anchor}`}>{ch.short}</a>
-  ))}
-</nav>
-
 <div class="tools-showcase">
-  <div class="chapter-sep" id="ch-parallel">多 Agent 并行</div>
-
   {/* 01 Agent Screen */}
   <section class="tool-entry" id={t1.id}>
     <div class="tool-head">
@@ -256,8 +248,6 @@ const t6 = byId.t6;
     </figure>
   </section>
 
-  <div class="chapter-sep" id="ch-frontend">前端验收</div>
-
   {/* 05 Storybook + axe-core */}
   <section class="tool-entry" id={t3.id}>
     <div class="tool-head">
@@ -383,8 +373,6 @@ const t6 = byId.t6;
       </figcaption>
     </figure>
   </section>
-
-  <div class="chapter-sep" id="ch-review">评审与文档</div>
 
   {/* 07 git-spice */}
   <section class="tool-entry" id={t5.id}>

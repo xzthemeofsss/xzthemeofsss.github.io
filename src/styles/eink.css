@@ -94,66 +94,36 @@ body {
 }
 .brand {
   font-family: var(--serif);
-  font-size: 16.5px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--ink);
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-shrink: 0;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.nav-links a {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--ink-2);
-  text-decoration: none;
-  white-space: nowrap;
-  border-bottom: 1.5px solid transparent;
-  padding-bottom: 1px;
-}
-.nav-links a:hover,
-.nav-links a.current {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-.invert-btn {
+.theme-icon-btn {
   appearance: none;
-  border: 1px solid var(--bd-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 3.5px 10px;
-  border-radius: var(--r-btn);
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
   cursor: pointer;
-  white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.invert-btn:hover {
-  background: var(--ink);
-  color: var(--inv-ink);
+.theme-icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
 }
-.invert-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
-  display: inline-block;
-}
+.theme-icon-btn .icon-sun { display: none; }
+.theme-icon-btn .icon-moon { display: block; }
+[data-eink="invert"] .theme-icon-btn .icon-sun { display: block; }
+[data-eink="invert"] .theme-icon-btn .icon-moon { display: none; }
 
 /* Main Shell */
 .shell {

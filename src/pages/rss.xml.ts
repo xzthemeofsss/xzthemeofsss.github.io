@@ -7,8 +7,8 @@ export const GET: APIRoute = async (context) => {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   return rss({
-    title: 'xzthemeofsss',
-    description: '个人技术笔记与 Agent 工具记录',
+    title: '9.8',
+    description: '个人博客',
     site: context.site ?? 'https://xzthemeofsss.github.io',
     items: posts.map((post) => ({
       title: post.data.title,

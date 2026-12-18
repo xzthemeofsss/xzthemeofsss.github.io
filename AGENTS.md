@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本仓库是 `xzthemeofsss` 的个人博客，基于 Astro 5 + MDX，采用黑白墨水屏（日间纸墨 / 夜间反白）主题，推送 `main` 分支后由 GitHub Actions 自动部署到 GitHub Pages。
+本仓库是 `9.8` 的个人博客，基于 Astro 5 + MDX，采用黑白墨水屏（日间纸墨 / 夜间反白）主题，推送 `main` 分支后由 GitHub Actions 自动部署到 GitHub Pages。
 
 ## 目录结构
 
