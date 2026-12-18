@@ -32,7 +32,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t1">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>直接在左框打字，切换两种模式感受区别</span>
+        <span class="demo-hint"><i class="live-dot"></i>在左框打字</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
@@ -40,7 +40,7 @@ const t6 = byId.t6;
             <button class="btn active-seg" id="as-mode-normal" type="button">① 普通模式（无虚拟屏）</button>
             <button class="btn" id="as-mode-virtual" type="button">② 开启 Agent Screen</button>
           </div>
-          <span class="status-pill warn" id="as-status">在左框随便打几个字试试</span>
+          <span class="status-pill warn" id="as-status">左框打字触发</span>
         </div>
         <div class="as-grid">
           <div class="mac-win" id="as-main-screen">
@@ -50,7 +50,7 @@ const t6 = byId.t6;
               <span class="mac-state" id="as-main-badge">等待输入</span>
             </div>
             <div class="mac-body">
-              <textarea class="as-input" id="as-editor" placeholder="在这里随便打字（比如敲几下键盘）…"></textarea>
+              <textarea class="as-input" id="as-editor" placeholder="在这里打字…"></textarea>
             </div>
             <div class="mac-cursor err-cur" id="as-main-cursor"></div>
           </div>
@@ -99,7 +99,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t2">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>点「重启服务」看新旧浏览器标签对比</span>
+        <span class="demo-hint"><i class="live-dot"></i>点击重启服务</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
@@ -166,7 +166,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t7">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>勾选已合并分支，清理空间</span>
+        <span class="demo-hint"><i class="live-dot"></i>勾选分支清理</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
@@ -211,7 +211,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t8">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>切换两个 Agent 的任务，看冲突输出</span>
+        <span class="demo-hint"><i class="live-dot"></i>切换任务看冲突</span>
       </div>
       <div class="demo-body">
         <div class="fm-grid">
@@ -266,7 +266,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t3">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>切状态，跑一次 axe-core</span>
+        <span class="demo-hint"><i class="live-dot"></i>切状态，跑 axe-core</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
@@ -323,7 +323,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t4">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>拖动滑块对比，或切到像素 Diff</span>
+        <span class="demo-hint"><i class="live-dot"></i>拖滑块或看像素 Diff</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
@@ -392,7 +392,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t5">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>先改 MR #1，再点 restack</span>
+        <span class="demo-hint"><i class="live-dot"></i>改 MR #1 再 restack</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
@@ -436,7 +436,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t6">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>勾选 SQL 变更，看 ER 图和 CI 状态</span>
+        <span class="demo-hint"><i class="live-dot"></i>勾选 SQL 看 ER 变化</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
@@ -526,7 +526,7 @@ const t6 = byId.t6;
     asMainBadge.textContent = '可正常输入';
     asVirtBadge.textContent = asVirtual ? '已分配虚拟屏' : '未启用';
     asStatus.className = 'status-pill ' + (asVirtual ? 'ok' : 'warn');
-    asStatus.textContent = asVirtual ? '继续在左框打字，看右侧后台并行' : '在左框随便打几个字试试';
+    asStatus.textContent = asVirtual ? '左框打字，右侧并行' : '左框打字触发';
     asLog.textContent = asVirtual
       ? 'Virtual Display #1 已就绪 · 你在左框打字时，Agent 在这里后台操作'
       : '未启用虚拟屏 · Agent 会直接在你的主屏上抢鼠标';
