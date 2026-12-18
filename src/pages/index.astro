@@ -1,22 +1,42 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DotMatrix from '../components/DotMatrix.astro';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
+const sectionGlyph = ['101', '010', '101'];
+const arrowGlyph = [
+  '00100',
+  '00010',
+  '11111',
+  '00010',
+  '00100',
+];
 ---
 
 <BaseLayout title="9.8 m/s²" description="个人博客" markdownUrl="/llms.txt">
-  <div class="section-label">文章</div>
+  <div class="section-label">
+    <DotMatrix grid={sectionGlyph} pitch={3} onRadius={1.05} showOff={false} class="section-glyph" />
+    <span>文章</span>
+  </div>
   <ul class="post-list">
-    {posts.map((post) => (
+    {posts.map((post, idx) => (
       <li class="post-item">
         <a class="post-link" href={`/posts/${post.id}/`}>
-          <time class="post-date" datetime={fmtDate(post.data.date)}>{fmtDate(post.data.date)}</time>
-          <span class="post-title">{post.data.title}</span>
-          <p class="post-desc">{post.data.description}</p>
+          <div class="post-side">
+            <DotMatrix text={String(idx + 1).padStart(2, '0')} pitch={2.1} onRadius={0.82} offRadius={0.58} offOpacity={0.14} class="post-idx-matrix" />
+            <time class="post-date" datetime={fmtDate(post.data.date)}>{fmtDate(post.data.date)}</time>
+          </div>
+          <div class="post-main">
+            <div class="post-title-row">
+              <span class="post-title">{post.data.title}</span>
+              <DotMatrix grid={arrowGlyph} pitch={2.6} onRadius={0.95} showOff={false} class="post-arrow" />
+            </div>
+            <p class="post-desc">{post.data.description}</p>
+          </div>
         </a>
       </li>
     ))}

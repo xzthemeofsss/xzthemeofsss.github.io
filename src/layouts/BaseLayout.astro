@@ -1,5 +1,6 @@
 ---
 import '../styles/eink.css';
+import DotMatrix from '../components/DotMatrix.astro';
 
 interface Props {
   title: string;
@@ -9,38 +10,7 @@ interface Props {
 
 const { title, description = '个人博客', markdownUrl } = Astro.props;
 
-const dotGlyphs: Record<string, string[]> = {
-  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
-  '.': ['00', '00', '00', '00', '00', '11', '11'],
-  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
-};
-
-const brandDots: { cx: number; cy: number; on: boolean }[] = [];
-let ox = 1.5;
-for (const ch of ['9', '.', '8']) {
-  const g = dotGlyphs[ch];
-  for (let r = 0; r < g.length; r++) {
-    for (let c = 0; c < g[r].length; c++) {
-      brandDots.push({
-        cx: ox + c * 3,
-        cy: 1.5 + r * 3,
-        on: g[r][c] === '1',
-      });
-    }
-  }
-  ox += g[0].length * 3 + 3;
-}
-
-const buildMatrix = (grid: string[]) =>
-  grid.flatMap((row, r) =>
-    [...row].map((cell, c) => ({
-      cx: 1.5 + c * 3,
-      cy: 1.5 + r * 3,
-      on: cell === '1',
-    }))
-  );
-
-const moonDots = buildMatrix([
+const moonGrid = [
   '0011000',
   '0110000',
   '1110000',
@@ -48,9 +18,9 @@ const moonDots = buildMatrix([
   '1111001',
   '0111110',
   '0011100',
-]);
+];
 
-const sunDots = buildMatrix([
+const sunGrid = [
   '0001000',
   '0100010',
   '0011100',
@@ -58,7 +28,7 @@ const sunDots = buildMatrix([
   '0011100',
   '0100010',
   '0001000',
-]);
+];
 ---
 
 <!DOCTYPE html>
@@ -87,42 +57,12 @@ const sunDots = buildMatrix([
   <nav class="top-nav" aria-label="顶部导航">
     <div class="top-nav-inner">
       <a class="brand" href="/" aria-label="9.8 m/s²">
-        <svg class="brand-matrix" viewBox="0 0 42 21" width="42" height="21" aria-hidden="true">
-          {brandDots.map((d) => (
-            <circle
-              cx={d.cx}
-              cy={d.cy}
-              r={d.on ? 1.15 : 0.85}
-              fill="currentColor"
-              opacity={d.on ? undefined : 0.13}
-            />
-          ))}
-        </svg>
+        <DotMatrix text="9.8" class="brand-matrix" />
         <span class="brand-unit" aria-hidden="true">m/s²</span>
       </a>
       <button class="theme-icon-btn" id="eink-toggle" type="button" aria-label="切换明暗模式" title="切换明暗模式">
-        <svg class="icon-moon" viewBox="0 0 21 21" width="21" height="21" aria-hidden="true">
-          {moonDots.map((d) => (
-            <circle
-              cx={d.cx}
-              cy={d.cy}
-              r={d.on ? 1.15 : 0.85}
-              fill="currentColor"
-              opacity={d.on ? undefined : 0.13}
-            />
-          ))}
-        </svg>
-        <svg class="icon-sun" viewBox="0 0 21 21" width="21" height="21" aria-hidden="true">
-          {sunDots.map((d) => (
-            <circle
-              cx={d.cx}
-              cy={d.cy}
-              r={d.on ? 1.15 : 0.85}
-              fill="currentColor"
-              opacity={d.on ? undefined : 0.13}
-            />
-          ))}
-        </svg>
+        <DotMatrix grid={moonGrid} class="icon-moon" />
+        <DotMatrix grid={sunGrid} class="icon-sun" />
       </button>
     </div>
   </nav>

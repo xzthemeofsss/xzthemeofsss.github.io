@@ -1,0 +1,94 @@
+---
+interface Props {
+  text?: string;
+  grid?: string[];
+  pitch?: number;
+  onRadius?: number;
+  offRadius?: number;
+  offOpacity?: number;
+  showOff?: boolean;
+  class?: string;
+}
+
+const GLYPHS: Record<string, string[]> = {
+  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
+  '3': ['01110', '10001', '00001', '00110', '00001', '10001', '01110'],
+  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
+  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+  '.': ['00', '00', '00', '00', '00', '11', '11'],
+};
+
+const {
+  text,
+  grid,
+  pitch = 3,
+  onRadius = 1.15,
+  offRadius = 0.85,
+  offOpacity = 0.13,
+  showOff = true,
+  class: className = '',
+} = Astro.props;
+
+const dots: { cx: number; cy: number; on: boolean }[] = [];
+let width = 0;
+let height = 0;
+
+if (grid && grid.length > 0) {
+  const rows = grid.length;
+  const cols = grid[0].length;
+  width = cols * pitch;
+  height = rows * pitch;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const on = grid[r][c] === '1';
+      if (on || showOff) {
+        dots.push({ cx: pitch / 2 + c * pitch, cy: pitch / 2 + r * pitch, on });
+      }
+    }
+  }
+} else if (text) {
+  const chars = [...text];
+  let ox = pitch / 2;
+  let rows = 7;
+  chars.forEach((ch, idx) => {
+    const g = GLYPHS[ch];
+    if (!g) return;
+    rows = g.length;
+    for (let r = 0; r < g.length; r++) {
+      for (let c = 0; c < g[r].length; c++) {
+        const on = g[r][c] === '1';
+        if (on || showOff) {
+          dots.push({ cx: ox + c * pitch, cy: pitch / 2 + r * pitch, on });
+        }
+      }
+    }
+    ox += g[0].length * pitch + (idx < chars.length - 1 ? pitch : 0);
+  });
+  width = ox - pitch / 2;
+  height = rows * pitch;
+}
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${width} ${height}`}
+  width={width}
+  height={height}
+  aria-hidden="true"
+>
+  {dots.map((d) => (
+    <circle
+      cx={d.cx}
+      cy={d.cy}
+      r={d.on ? onRadius : offRadius}
+      fill="currentColor"
+      opacity={d.on ? undefined : offOpacity}
+    />
+  ))}
+</svg>
