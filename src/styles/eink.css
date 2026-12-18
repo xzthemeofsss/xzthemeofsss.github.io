@@ -104,7 +104,6 @@ body {
     radial-gradient(circle, var(--bg-dot-major) 0.9px, transparent 1px),
     radial-gradient(circle, var(--bg-dot) 0.75px, transparent 0.85px);
   background-size: 24px 24px, 8px 8px;
-  border-bottom: 1px solid var(--hairline);
 }
 .top-nav-inner {
   max-width: 780px;
