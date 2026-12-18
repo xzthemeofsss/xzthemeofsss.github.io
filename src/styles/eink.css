@@ -1,7 +1,14 @@
 @font-face {
-  font-family: "Share Tech Mono";
-  src: url("/fonts/share-tech-mono.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Geist";
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 600;
   font-style: normal;
   font-display: swap;
 }
@@ -9,9 +16,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --display: "Share Tech Mono", "Glow Sans SC", "PingFang SC", ui-monospace, monospace;
-  --sans: "Glow Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
-  --mono: "Share Tech Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --display: "Geist", "Glow Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --sans: "Geist", "Glow Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Daylight Dot-Matrix E-Ink */
   --bg: #f3f3ee;
@@ -188,10 +195,10 @@ body {
 .page-hero h1 {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(26px, 4.4vw, 34px);
-  font-weight: 400;
-  letter-spacing: 0.015em;
-  line-height: 1.2;
+  font-size: clamp(25px, 4.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--ink);
 }
 .sub-jump {
@@ -335,9 +342,9 @@ body {
 }
 .post-title {
   font-family: var(--display);
-  font-size: 19px;
-  font-weight: 400;
-  letter-spacing: 0.015em;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   color: var(--ink);
   line-height: 1.4;
 }
@@ -382,9 +389,9 @@ body {
 .article-head h1 {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(26px, 4.4vw, 34px);
-  font-weight: 400;
-  letter-spacing: 0.015em;
+  font-size: clamp(25px, 4.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--ink);
 }
@@ -584,9 +591,9 @@ body {
 .tool-name {
   margin: 0;
   font-family: var(--display);
-  font-size: 21px;
-  font-weight: 400;
-  letter-spacing: 0.015em;
+  font-size: 19.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   line-height: 1.25;
   color: var(--ink);
 }
