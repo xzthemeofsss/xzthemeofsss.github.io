@@ -32,26 +32,25 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t1">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>左框打字，同时派发任务</span>
+        <span class="demo-hint"><i class="live-dot"></i>直接在左框打字，切换两种模式感受区别</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
           <div class="ctrl-group">
-            <button class="btn active-seg" id="as-mode-virtual" type="button">虚拟屏模式</button>
-            <button class="btn" id="as-mode-normal" type="button">普通抢占模式</button>
-            <button class="btn primary" id="as-run" type="button">派发桌面任务</button>
+            <button class="btn active-seg" id="as-mode-normal" type="button">① 普通模式（无虚拟屏）</button>
+            <button class="btn" id="as-mode-virtual" type="button">② 开启 Agent Screen</button>
           </div>
-          <span class="status-pill ok" id="as-status">主屏隔离保护中</span>
+          <span class="status-pill warn" id="as-status">在左框随便打几个字试试</span>
         </div>
         <div class="as-grid">
           <div class="mac-win" id="as-main-screen">
             <div class="mac-bar">
               <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
               <span class="mac-title">你的物理主屏</span>
-              <span class="mac-state" id="as-main-badge">可正常输入</span>
+              <span class="mac-state" id="as-main-badge">等待输入</span>
             </div>
             <div class="mac-body">
-              <textarea class="as-input" id="as-editor">试试在这里打字，看 Agent 干活时会不会打断你…</textarea>
+              <textarea class="as-input" id="as-editor" placeholder="在这里随便打字（比如敲几下键盘）…"></textarea>
             </div>
             <div class="mac-cursor err-cur" id="as-main-cursor"></div>
           </div>
@@ -59,7 +58,7 @@ const t6 = byId.t6;
             <div class="mac-bar">
               <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
               <span class="mac-title">Virtual Display #1</span>
-              <span class="mac-state" id="as-virt-badge">待命</span>
+              <span class="mac-state" id="as-virt-badge">未启用</span>
             </div>
             <div class="mac-body">
               <div class="as-app-row">
@@ -69,7 +68,7 @@ const t6 = byId.t6;
                   <span class="as-mini-btn" id="as-btn-2">导出报告</span>
                 </div>
               </div>
-              <div class="as-log" id="as-log">待命</div>
+              <div class="as-log" id="as-log">未启用虚拟屏 · Agent 会直接在你的主屏上抢鼠标</div>
             </div>
             <div class="mac-cursor ok-cur" id="as-virt-cursor"></div>
           </div>
@@ -494,8 +493,8 @@ const t6 = byId.t6;
     });
   });
 
-  // 01 Agent Screen
-  var asVirtual = true, asTimers = [];
+  // 01 Agent Screen (reactive while typing!)
+  var asVirtual = false, asRunning = false, asTimers = [], asKeyCount = 0;
   var asBtnVirt = document.getElementById('as-mode-virtual');
   var asBtnNorm = document.getElementById('as-mode-normal');
   var asMainBox = document.getElementById('as-main-screen');
@@ -508,56 +507,115 @@ const t6 = byId.t6;
   var asVirtBadge = document.getElementById('as-virt-badge');
   var asB1 = document.getElementById('as-btn-1');
   var asB2 = document.getElementById('as-btn-2');
-  function resetAs() {
-    asTimers.forEach(clearTimeout); asTimers = [];
-    asMainCur.style.opacity = 0; asVirtCur.style.opacity = 0;
-    asMainBox.classList.remove('hijacked'); asB1.classList.remove('clicked'); asB2.classList.remove('clicked');
-    asEditor.disabled = false; asMainBadge.textContent = '可正常输入';
-    asVirtBadge.textContent = asVirtual ? '待命' : '未启用';
-    asStatus.className = 'status-pill ' + (asVirtual ? 'ok' : 'warn');
-    asStatus.textContent = asVirtual ? '主屏隔离保护中' : '无虚拟屏：将接管物理主屏';
+
+  function clearAsTimers() {
+    asTimers.forEach(clearTimeout);
+    asTimers = [];
+    asRunning = false;
   }
-  asBtnVirt.addEventListener('click', function () { asVirtual = true; asBtnVirt.classList.add('active-seg'); asBtnNorm.classList.remove('active-seg'); resetAs(); });
-  asBtnNorm.addEventListener('click', function () { asVirtual = false; asBtnNorm.classList.add('active-seg'); asBtnVirt.classList.remove('active-seg'); resetAs(); });
-  document.getElementById('as-run').addEventListener('click', function () {
-    resetAs();
+
+  function resetAs() {
+    clearAsTimers();
+    asKeyCount = 0;
+    asMainCur.style.opacity = 0;
+    asVirtCur.style.opacity = 0;
+    asMainBox.classList.remove('hijacked');
+    asB1.classList.remove('clicked');
+    asB2.classList.remove('clicked');
+    asEditor.readOnly = false;
+    asMainBadge.textContent = '可正常输入';
+    asVirtBadge.textContent = asVirtual ? '已分配虚拟屏' : '未启用';
+    asStatus.className = 'status-pill ' + (asVirtual ? 'ok' : 'warn');
+    asStatus.textContent = asVirtual ? '继续在左框打字，看右侧后台并行' : '在左框随便打几个字试试';
+    asLog.textContent = asVirtual
+      ? 'Virtual Display #1 已就绪 · 你在左框打字时，Agent 在这里后台操作'
+      : '未启用虚拟屏 · Agent 会直接在你的主屏上抢鼠标';
+  }
+
+  function runAsDemo() {
+    if (asRunning) return;
+    asRunning = true;
     if (asVirtual) {
-      asStatus.className = 'status-pill ok'; asStatus.textContent = '虚拟屏后台执行中 · 主屏零干扰';
-      asVirtBadge.textContent = '运行中'; asVirtCur.style.opacity = 1; asLog.textContent = '';
+      asStatus.className = 'status-pill ok';
+      asStatus.textContent = '主屏流畅打字中 · 虚拟屏后台并行执行';
+      asMainBadge.textContent = '零打断';
+      asVirtBadge.textContent = '后台操作中';
+      asVirtCur.style.opacity = 1;
+      asB1.classList.remove('clicked');
+      asB2.classList.remove('clicked');
+      asLog.textContent = '';
       var steps = [
-        [0, '56%', '34%', '1. create_display() -> 分配 Virtual Display #1', null],
-        [420, '68%', '34%', "2. click('刷新数据') -> 后台刷新", asB1],
-        [900, '85%', '34%', "3. click('导出报告') -> 静默截图", asB2],
-        [1450, '50%', '68%', '4. end_display() -> 完成，已销毁虚拟屏', null],
+        [0, '56%', '34%', '1. create_display() -> Virtual Display #1', null],
+        [450, '68%', '34%', "2. click('刷新数据') -> 后台点击", asB1],
+        [950, '85%', '34%', "3. click('导出报告') -> 后台截图", asB2],
+        [1500, '50%', '68%', '4. end_display() -> 完成，全程未碰主屏', null],
       ];
       steps.forEach(function (st, idx) {
         asTimers.push(setTimeout(function () {
-          asVirtCur.style.left = st[1]; asVirtCur.style.top = st[2];
+          asVirtCur.style.left = st[1];
+          asVirtCur.style.top = st[2];
           asLog.textContent += (idx ? '\n' : '') + st[3];
           if (st[4]) st[4].classList.add('clicked');
           if (idx === steps.length - 1) {
-            asVirtCur.style.opacity = 0; asVirtBadge.textContent = '已释放';
-            asStatus.textContent = '后台验收完毕 · 主屏零中断';
+            asVirtCur.style.opacity = 0;
+            asVirtBadge.textContent = '已完成';
+            asStatus.textContent = '后台跑完了，你的打字一次没断';
+            asRunning = false;
           }
         }, st[0]));
       });
     } else {
-      asStatus.className = 'status-pill err'; asStatus.textContent = '焦点被抢占！Agent 正在接管鼠标';
-      asMainBox.classList.add('hijacked'); asEditor.disabled = true; asMainBadge.textContent = '已被抢占';
+      asStatus.className = 'status-pill err';
+      asStatus.textContent = '鼠标焦点被 Agent 抢走了！';
+      asMainBox.classList.add('hijacked');
+      asEditor.readOnly = true;
+      asEditor.blur();
+      asMainBadge.textContent = '打字被打断';
       asMainCur.style.opacity = 1;
-      asLog.textContent = '未启用虚拟屏：Agent 直接移动物理鼠标，期间无法输入。';
-      [[0,'22%','44%'],[420,'74%','62%'],[880,'34%','74%'],[1320,'60%','46%']].forEach(function (p, idx) {
+      asLog.textContent = '无虚拟屏：Agent 正在直接占用你的物理鼠标点窗口，期间打不了字…';
+      [[0,'26%','46%'],[360,'72%','62%'],[760,'38%','72%'],[1160,'64%','44%']].forEach(function (p, idx) {
         asTimers.push(setTimeout(function () {
-          asMainCur.style.left = p[1]; asMainCur.style.top = p[2];
-          if (idx === 3) asTimers.push(setTimeout(function () {
-            asMainCur.style.opacity = 0; asMainBox.classList.remove('hijacked');
-            asEditor.disabled = false; asMainBadge.textContent = '恢复输入';
-            asStatus.textContent = '结束（刚才输入被打断 1.8s）';
-          }, 420));
+          asMainCur.style.left = p[1];
+          asMainCur.style.top = p[2];
+          if (idx === 3) {
+            asTimers.push(setTimeout(function () {
+              asMainCur.style.opacity = 0;
+              asMainBox.classList.remove('hijacked');
+              asEditor.readOnly = false;
+              asMainBadge.textContent = '恢复输入';
+              asStatus.className = 'status-pill err';
+              asStatus.textContent = '刚被打断 1.5s → 点「② 开启 Agent Screen」对比';
+              asRunning = false;
+            }, 380));
+          }
         }, p[0]));
       });
     }
+  }
+
+  asBtnNorm.addEventListener('click', function () {
+    asVirtual = false;
+    asBtnNorm.classList.add('active-seg');
+    asBtnVirt.classList.remove('active-seg');
+    resetAs();
+    asEditor.focus();
   });
+  asBtnVirt.addEventListener('click', function () {
+    asVirtual = true;
+    asBtnVirt.classList.add('active-seg');
+    asBtnNorm.classList.remove('active-seg');
+    resetAs();
+    asEditor.focus();
+    runAsDemo();
+  });
+  asEditor.addEventListener('input', function () {
+    asKeyCount++;
+    if (!asRunning && asKeyCount >= 2) {
+      asKeyCount = 0;
+      runAsDemo();
+    }
+  });
+  resetAs();
 
   // 02 Portless
   var plCount = 0, plPort = 52596;
