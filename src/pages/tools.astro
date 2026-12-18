@@ -1,0 +1,802 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AGENT_TOOLS, CHAPTERS } from '../data/tools';
+
+const byId = Object.fromEntries(AGENT_TOOLS.map((t) => [t.id, t]));
+const t1 = byId.t1;
+const t2 = byId.t2;
+const t7 = byId.t7;
+const t8 = byId.t8;
+const t3 = byId.t3;
+const t4 = byId.t4;
+const t5 = byId.t5;
+const t6 = byId.t6;
+---
+
+<BaseLayout
+  title="Agent 工具 · xzthemeofsss"
+  description="整理了 8 个日常顺手的 Agent 开发工具，带产品实拍与交互演示。"
+  markdownUrl="/tools.md"
+>
+  <header class="page-hero">
+    <h1>Agent 工具</h1>
+    <nav class="sub-jump" aria-label="章节跳转">
+      {CHAPTERS.map((ch) => (
+        <a href={`#${ch.anchor}`}>{ch.short}</a>
+      ))}
+    </nav>
+  </header>
+
+  <div class="chapter-sep" id="ch-parallel">多 Agent 并行</div>
+
+  {/* 01 Agent Screen */}
+  <section class="tool-entry" id={t1.id}>
+    <div class="tool-head">
+      <div class="tool-top">
+        <div class="tool-top-left">
+          <span class="tool-num">{t1.num}</span>
+          <h2 class="tool-name">{t1.name}</h2>
+        </div>
+        <a class="tool-ext" href={t1.url} target="_blank" rel="noopener">{t1.linkLabel} ↗</a>
+      </div>
+      <p class="tool-desc">{t1.description}</p>
+    </div>
+    <div class="shot-plate">
+      <div class="shot-stage dark">
+        <img src={t1.image} alt={t1.imageAlt} />
+      </div>
+    </div>
+    <figure class="demo-figure" data-card="t1">
+      <div class="demo-bar">
+        <span class="demo-hint"><i class="live-dot"></i>左框打字，同时派发任务</span>
+      </div>
+      <div class="demo-body">
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button class="btn active-seg" id="as-mode-virtual" type="button">虚拟屏模式</button>
+            <button class="btn" id="as-mode-normal" type="button">普通抢占模式</button>
+            <button class="btn primary" id="as-run" type="button">派发桌面任务</button>
+          </div>
+          <span class="status-pill ok" id="as-status">主屏隔离保护中</span>
+        </div>
+        <div class="as-grid">
+          <div class="mac-win" id="as-main-screen">
+            <div class="mac-bar">
+              <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
+              <span class="mac-title">你的物理主屏</span>
+              <span class="mac-state" id="as-main-badge">可正常输入</span>
+            </div>
+            <div class="mac-body">
+              <textarea class="as-input" id="as-editor">试试在这里打字，看 Agent 干活时会不会打断你…</textarea>
+            </div>
+            <div class="mac-cursor err-cur" id="as-main-cursor"></div>
+          </div>
+          <div class="mac-win virtual" id="as-virt-screen">
+            <div class="mac-bar">
+              <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
+              <span class="mac-title">Virtual Display #1</span>
+              <span class="mac-state" id="as-virt-badge">待命</span>
+            </div>
+            <div class="mac-body">
+              <div class="as-app-row">
+                <span>DesktopApp.app</span>
+                <div class="as-mini-btns">
+                  <span class="as-mini-btn" id="as-btn-1">刷新数据</span>
+                  <span class="as-mini-btn" id="as-btn-2">导出报告</span>
+                </div>
+              </div>
+              <div class="as-log" id="as-log">待命</div>
+            </div>
+            <div class="mac-cursor ok-cur" id="as-virt-cursor"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="demo-foot">
+        <span class="cmd-inline"><code>{t1.command}</code><button class="mini-copy" data-copy={t1.copyText} type="button">{t1.copyLabel}</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  {/* 02 Portless */}
+  <section class="tool-entry" id={t2.id}>
+    <div class="tool-head">
+      <div class="tool-top">
+        <div class="tool-top-left">
+          <span class="tool-num">{t2.num}</span>
+          <h2 class="tool-name">{t2.name}</h2>
+        </div>
+        <a class="tool-ext" href={t2.url} target="_blank" rel="noopener">{t2.linkLabel} ↗</a>
+      </div>
+      <p class="tool-desc">{t2.description}</p>
+    </div>
+    <div class="shot-plate">
+      <div class="shot-stage">
+        <img src={t2.image} alt={t2.imageAlt} />
+      </div>
+    </div>
+    <figure class="demo-figure" data-card="t2">
+      <div class="demo-bar">
+        <span class="demo-hint"><i class="live-dot"></i>点「重启服务」看新旧浏览器标签对比</span>
+      </div>
+      <div class="demo-body">
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button class="btn primary" id="pl-restart" type="button">重启 fix/login 服务</button>
+            <button class="btn" id="pl-stop" type="button">停服注销</button>
+            <button class="btn" id="pl-reset" type="button">重置</button>
+          </div>
+          <span class="status-pill ok" id="pl-badge">底层端口 :52596</span>
+        </div>
+        <div class="pl-grid">
+          <div class="mac-win">
+            <div class="mac-bar">
+              <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
+              <span class="mac-title">传统端口</span>
+              <span class="status-pill ok" id="pl-old-st">200 OK</span>
+            </div>
+            <div class="mac-body">
+              <div class="url-bar">http://localhost:52596</div>
+              <div class="pl-screen ok" id="pl-old-screen">
+                <div class="pl-screen-title">页面正常</div>
+                <div class="pl-screen-sub">绑定旧端口 52596</div>
+              </div>
+            </div>
+          </div>
+          <div class="mac-win">
+            <div class="mac-bar">
+              <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
+              <span class="mac-title">Portless 代理</span>
+              <span class="status-pill ok" id="pl-new-st">200 OK</span>
+            </div>
+            <div class="mac-body">
+              <div class="url-bar ok">https://login.app.localhost</div>
+              <div class="pl-screen ok" id="pl-new-screen">
+                <div class="pl-screen-title">页面正常 · 域名不变</div>
+                <div class="pl-screen-sub">login.app.localhost → :52596</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="demo-foot">
+        <span class="cmd-inline"><code>{t2.command}</code><button class="mini-copy" data-copy={t2.copyText} type="button">{t2.copyLabel}</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  {/* 03 Worktree Cleaner */}
+  <section class="tool-entry" id={t7.id}>
+    <div class="tool-head">
+      <div class="tool-top">
+        <div class="tool-top-left">
+          <span class="tool-num">{t7.num}</span>
+          <h2 class="tool-name">{t7.name}</h2>
+        </div>
+        <a class="tool-ext" href={t7.url} target="_blank" rel="noopener">{t7.linkLabel} ↗</a>
+      </div>
+      <p class="tool-desc">{t7.description}</p>
+    </div>
+    <div class="shot-plate">
+      <div class="shot-stage">
+        <img src={t7.image} alt={t7.imageAlt} />
+      </div>
+    </div>
+    <figure class="demo-figure" data-card="t7">
+      <div class="demo-bar">
+        <span class="demo-hint"><i class="live-dot"></i>勾选已合并分支，清理空间</span>
+      </div>
+      <div class="demo-body">
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button class="btn" id="wt-select-safe" type="button">自动勾选安全项</button>
+            <button class="btn primary" id="wt-clean" disabled type="button">清理所选</button>
+            <button class="btn" id="wt-reset" type="button">重置</button>
+          </div>
+          <span class="status-pill" id="wt-disk">总占用 6.6 GB</span>
+        </div>
+        <div class="mac-win">
+          <div class="mac-bar">
+            <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
+            <span class="mac-title">Worktree Cleaner · 5 worktrees</span>
+            <div class="disk-bar-wrap"><div class="disk-bar-fill" id="wt-bar" style="width:100%"></div></div>
+          </div>
+          <div id="wt-list"></div>
+        </div>
+      </div>
+      <figcaption class="demo-foot">
+        <span class="cmd-inline"><code>{t7.command}</code><button class="mini-copy" data-copy={t7.copyText} type="button">{t7.copyLabel}</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  {/* 04 Foremerge */}
+  <section class="tool-entry" id={t8.id}>
+    <div class="tool-head">
+      <div class="tool-top">
+        <div class="tool-top-left">
+          <span class="tool-num">{t8.num}</span>
+          <h2 class="tool-name">{t8.name}</h2>
+        </div>
+        <a class="tool-ext" href={t8.url} target="_blank" rel="noopener">{t8.linkLabel} ↗</a>
+      </div>
+      <p class="tool-desc">{t8.description}</p>
+    </div>
+    <div class="shot-plate">
+      <div class="shot-stage dark">
+        <img src={t8.image} alt={t8.imageAlt} />
+      </div>
+    </div>
+    <figure class="demo-figure" data-card="t8">
+      <div class="demo-bar">
+        <span class="demo-hint"><i class="live-dot"></i>切换两个 Agent 的任务，看冲突输出</span>
+      </div>
+      <div class="demo-body">
+        <div class="fm-grid">
+          <div class="fm-agents">
+            <div class="fm-select-box">
+              <label class="fm-label" for="fm-a">Agent A（Worktree A）</label>
+              <select class="fm-select" id="fm-a">
+                <option value="replace_pay" selected>替换 PaymentService 为 StripePaymentService</option>
+                <option value="fix_ui">调整首页卡片圆角与间距</option>
+              </select>
+            </div>
+            <div class="fm-select-box">
+              <label class="fm-label" for="fm-b">Agent B（Worktree B）</label>
+              <select class="fm-select" id="fm-b">
+                <option value="extend_pay" selected>给 PaymentService 新增 PayPal 字段</option>
+                <option value="add_export">新增报表导出 CSV 接口</option>
+              </select>
+            </div>
+          </div>
+          <div class="mac-win dark-win">
+            <div class="mac-bar dark-bar">
+              <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
+              <span class="mac-title">foremerge · conflicts check</span>
+              <span></span>
+            </div>
+            <div class="fm-term" id="fm-term"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="demo-foot">
+        <span class="cmd-inline"><code>{t8.command}</code><button class="mini-copy" data-copy={t8.copyText} type="button">{t8.copyLabel}</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="chapter-sep" id="ch-frontend">前端验收</div>
+
+  {/* 05 Storybook + axe-core */}
+  <section class="tool-entry" id={t3.id}>
+    <div class="tool-head">
+      <div class="tool-top">
+        <div class="tool-top-left">
+          <span class="tool-num">{t3.num}</span>
+          <h2 class="tool-name">{t3.name}</h2>
+        </div>
+        <a class="tool-ext" href={t3.url} target="_blank" rel="noopener">{t3.linkLabel} ↗</a>
+      </div>
+      <p class="tool-desc">{t3.description}</p>
+    </div>
+    <div class="shot-plate">
+      <div class="shot-stage">
+        <img src={t3.image} alt={t3.imageAlt} />
+      </div>
+    </div>
+    <figure class="demo-figure" data-card="t3">
+      <div class="demo-bar">
+        <span class="demo-hint"><i class="live-dot"></i>切状态，跑一次 axe-core</span>
+      </div>
+      <div class="demo-body">
+        <div class="ctrl-row">
+          <div class="ctrl-group" id="sb-states">
+            <button class="btn active-seg" data-st="default" type="button">默认态</button>
+            <button class="btn" data-st="loading" type="button">加载骨架</button>
+            <button class="btn" data-st="empty" type="button">空数据</button>
+            <button class="btn" data-st="dark" type="button">深色模式</button>
+          </div>
+          <div class="ctrl-group">
+            <button class="btn primary" id="sb-scan" type="button">运行 axe-core</button>
+            <button class="btn" id="sb-fix" type="button">修复</button>
+          </div>
+        </div>
+        <div class="mac-win">
+          <div class="mac-bar">
+            <div class="mac-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></div>
+            <span class="mac-title">Storybook · RunCard.stories.tsx</span>
+            <span class="status-pill" id="sb-pill">未扫描</span>
+          </div>
+          <div class="sb-workbench">
+            <div class="sb-canvas-pane">
+              <div class="sb-preview" id="sb-preview"></div>
+            </div>
+            <div class="sb-axe-pane">
+              <div class="sb-axe-head">Accessibility (axe-core)</div>
+              <div class="sb-axe-list" id="sb-axe-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="demo-foot">
+        <span class="cmd-inline"><code>{t3.command}</code><button class="mini-copy" data-copy={t3.copyText} type="button">{t3.copyLabel}</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  {/* 06 Playwright */}
+  <section class="tool-entry" id={t4.id}>
+    <div class="tool-head">
+      <div class="tool-top">
+        <div class="tool-top-left">
+          <span class="tool-num">{t4.num}</span>
+          <h2 class="tool-name">{t4.name}</h2>
+        </div>
+        <a class="tool-ext" href={t4.url} target="_blank" rel="noopener">{t4.linkLabel} ↗</a>
+      </div>
+      <p class="tool-desc">{t4.description}</p>
+    </div>
+    <div class="shot-plate">
+      <div class="shot-stage dark">
+        <img src={t4.image} alt={t4.imageAlt} />
+      </div>
+    </div>
+    <figure class="demo-figure" data-card="t4">
+      <div class="demo-bar">
+        <span class="demo-hint"><i class="live-dot"></i>拖动滑块对比，或切到像素 Diff</span>
+      </div>
+      <div class="demo-body">
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button class="btn active-seg" id="pw-mode-slider" type="button">滑块对比</button>
+            <button class="btn" id="pw-mode-diff" type="button">像素 Diff</button>
+          </div>
+          <span class="status-pill err">偏移 0.42% (412 px)</span>
+        </div>
+        <div class="pw-box" id="pw-box" style="--split:50%">
+          <span class="pw-tag left">Expected 基准图</span>
+          <span class="pw-tag right">Actual Agent 改完</span>
+          <div class="pw-layer pw-before">
+            <div class="pw-dialog">
+              <div class="pw-d-title">确认合并分支到 main</div>
+              <div class="pw-d-sub">合并后自动触发 CI 构建并清理临时 Worktree。</div>
+              <div class="pw-d-btns">
+                <span class="pw-d-btn solid">确认合并</span>
+                <span class="pw-d-btn">取消</span>
+              </div>
+            </div>
+          </div>
+          <div class="pw-layer pw-after">
+            <div class="pw-dialog">
+              <div class="pw-d-title">确认合并分支到 main</div>
+              <div class="pw-d-sub">合并后自动触发 CI 构建并清理临时 Worktree。</div>
+              <div class="pw-d-btns">
+                <span class="pw-d-btn solid pw-shifted">确认合并</span>
+                <span class="pw-d-btn">取消</span>
+              </div>
+            </div>
+          </div>
+          <div class="pw-handle"><div class="pw-knob">↔</div></div>
+          <input class="pw-range" id="pw-range" type="range" min="8" max="92" value="50" aria-label="拖动对比基准图与改动图" />
+          <div class="pw-diff-overlay" id="pw-diff-overlay">
+            <div class="pw-diff-card">
+              <div class="pw-diff-title">toHaveScreenshot() FAILED</div>
+              <div class="pw-diff-detail">button.confirm 漂移 (+18px X, +6px Y) · 差异 412 px</div>
+              <div class="pw-diff-meta">耗时 0.8s · 本地像素对比</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="demo-foot">
+        <span class="cmd-inline"><code>{t4.command}</code><button class="mini-copy" data-copy={t4.copyText} type="button">{t4.copyLabel}</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="chapter-sep" id="ch-review">评审与文档</div>
+
+  {/* 07 git-spice */}
+  <section class="tool-entry" id={t5.id}>
+    <div class="tool-head">
+      <div class="tool-top">
+        <div class="tool-top-left">
+          <span class="tool-num">{t5.num}</span>
+          <h2 class="tool-name">{t5.name}</h2>
+        </div>
+        <a class="tool-ext" href={t5.url} target="_blank" rel="noopener">{t5.linkLabel} ↗</a>
+      </div>
+      <p class="tool-desc">{t5.description}</p>
+    </div>
+    <div class="shot-plate">
+      <div class="shot-stage dark">
+        <img src={t5.image} alt={t5.imageAlt} />
+      </div>
+    </div>
+    <figure class="demo-figure" data-card="t5">
+      <div class="demo-bar">
+        <span class="demo-hint"><i class="live-dot"></i>先改 MR #1，再点 restack</span>
+      </div>
+      <div class="demo-body">
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button class="btn" id="gs-amend" type="button">1. 评审打回：改 MR #1</button>
+            <button class="btn primary" id="gs-restack" disabled type="button">2. 执行 gs repo restack</button>
+          </div>
+          <span class="status-pill ok" id="gs-status">3 层 MR 已对齐</span>
+        </div>
+        <div class="gs-layout">
+          <div class="gs-stack" id="gs-stack"></div>
+          <div class="term-mini" id="gs-term">$ gs log short
+■ main
+├── feat/schema  (MR #1 · a1c402)
+│   └── feat/api (MR #2 · 7f29b1)
+│       └── feat/ui (MR #3 · 9e03d4)</div>
+        </div>
+      </div>
+      <figcaption class="demo-foot">
+        <span class="cmd-inline"><code>{t5.command}</code><button class="mini-copy" data-copy={t5.copyText} type="button">{t5.copyLabel}</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  {/* 08 tbls */}
+  <section class="tool-entry" id={t6.id}>
+    <div class="tool-head">
+      <div class="tool-top">
+        <div class="tool-top-left">
+          <span class="tool-num">{t6.num}</span>
+          <h2 class="tool-name">{t6.name}</h2>
+        </div>
+        <a class="tool-ext" href={t6.url} target="_blank" rel="noopener">{t6.linkLabel} ↗</a>
+      </div>
+      <p class="tool-desc">{t6.description}</p>
+    </div>
+    <div class="shot-plate">
+      <div class="shot-stage">
+        <img src={t6.image} alt={t6.imageAlt} />
+      </div>
+    </div>
+    <figure class="demo-figure" data-card="t6">
+      <div class="demo-bar">
+        <span class="demo-hint"><i class="live-dot"></i>勾选 SQL 变更，看 ER 图和 CI 状态</span>
+      </div>
+      <div class="demo-body">
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button class="btn primary" id="tbls-sync" disabled type="button">运行 tbls doc 同步文档</button>
+          </div>
+          <span class="status-pill ok" id="tbls-ci">CI: tbls diff 通过</span>
+        </div>
+        <div class="tbls-grid">
+          <div class="tbls-sql">
+            <div class="sql-hint">勾选模拟 SQL 变更：</div>
+            <label class="sql-check"><input type="checkbox" checked disabled /><span>CREATE TABLE users, runs;</span></label>
+            <label class="sql-check"><input type="checkbox" id="sql-col" /><span>ALTER TABLE runs ADD COLUMN model TEXT;</span></label>
+            <label class="sql-check"><input type="checkbox" id="sql-tbl" /><span>CREATE TABLE attachments (id, run_id FK);</span></label>
+          </div>
+          <div class="tbls-er">
+            <div class="er-svg-wrap" id="tbls-er-boxes"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="demo-foot">
+        <span class="cmd-inline"><code>{t6.command}</code><button class="mini-copy" data-copy={t6.copyText} type="button">{t6.copyLabel}</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="article-foot">
+    <a href="/">← 返回首页</a>
+    <a href="/tools.md">Markdown 原文 (.md)</a>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+(function () {
+  var toastEl = document.getElementById('toast');
+  var toastT = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('已复制'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.mini-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var txt = btn.dataset.copy;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(function () { toast('已复制'); }).catch(function () { fallbackCopy(txt); });
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+  });
+
+  // 01 Agent Screen
+  var asVirtual = true, asTimers = [];
+  var asBtnVirt = document.getElementById('as-mode-virtual');
+  var asBtnNorm = document.getElementById('as-mode-normal');
+  var asMainBox = document.getElementById('as-main-screen');
+  var asMainCur = document.getElementById('as-main-cursor');
+  var asVirtCur = document.getElementById('as-virt-cursor');
+  var asStatus = document.getElementById('as-status');
+  var asLog = document.getElementById('as-log');
+  var asEditor = document.getElementById('as-editor');
+  var asMainBadge = document.getElementById('as-main-badge');
+  var asVirtBadge = document.getElementById('as-virt-badge');
+  var asB1 = document.getElementById('as-btn-1');
+  var asB2 = document.getElementById('as-btn-2');
+  function resetAs() {
+    asTimers.forEach(clearTimeout); asTimers = [];
+    asMainCur.style.opacity = 0; asVirtCur.style.opacity = 0;
+    asMainBox.classList.remove('hijacked'); asB1.classList.remove('clicked'); asB2.classList.remove('clicked');
+    asEditor.disabled = false; asMainBadge.textContent = '可正常输入';
+    asVirtBadge.textContent = asVirtual ? '待命' : '未启用';
+    asStatus.className = 'status-pill ' + (asVirtual ? 'ok' : 'warn');
+    asStatus.textContent = asVirtual ? '主屏隔离保护中' : '无虚拟屏：将接管物理主屏';
+  }
+  asBtnVirt.addEventListener('click', function () { asVirtual = true; asBtnVirt.classList.add('active-seg'); asBtnNorm.classList.remove('active-seg'); resetAs(); });
+  asBtnNorm.addEventListener('click', function () { asVirtual = false; asBtnNorm.classList.add('active-seg'); asBtnVirt.classList.remove('active-seg'); resetAs(); });
+  document.getElementById('as-run').addEventListener('click', function () {
+    resetAs();
+    if (asVirtual) {
+      asStatus.className = 'status-pill ok'; asStatus.textContent = '虚拟屏后台执行中 · 主屏零干扰';
+      asVirtBadge.textContent = '运行中'; asVirtCur.style.opacity = 1; asLog.textContent = '';
+      var steps = [
+        [0, '56%', '34%', '1. create_display() -> 分配 Virtual Display #1', null],
+        [420, '68%', '34%', "2. click('刷新数据') -> 后台刷新", asB1],
+        [900, '85%', '34%', "3. click('导出报告') -> 静默截图", asB2],
+        [1450, '50%', '68%', '4. end_display() -> 完成，已销毁虚拟屏', null],
+      ];
+      steps.forEach(function (st, idx) {
+        asTimers.push(setTimeout(function () {
+          asVirtCur.style.left = st[1]; asVirtCur.style.top = st[2];
+          asLog.textContent += (idx ? '\n' : '') + st[3];
+          if (st[4]) st[4].classList.add('clicked');
+          if (idx === steps.length - 1) {
+            asVirtCur.style.opacity = 0; asVirtBadge.textContent = '已释放';
+            asStatus.textContent = '后台验收完毕 · 主屏零中断';
+          }
+        }, st[0]));
+      });
+    } else {
+      asStatus.className = 'status-pill err'; asStatus.textContent = '焦点被抢占！Agent 正在接管鼠标';
+      asMainBox.classList.add('hijacked'); asEditor.disabled = true; asMainBadge.textContent = '已被抢占';
+      asMainCur.style.opacity = 1;
+      asLog.textContent = '未启用虚拟屏：Agent 直接移动物理鼠标，期间无法输入。';
+      [[0,'22%','44%'],[420,'74%','62%'],[880,'34%','74%'],[1320,'60%','46%']].forEach(function (p, idx) {
+        asTimers.push(setTimeout(function () {
+          asMainCur.style.left = p[1]; asMainCur.style.top = p[2];
+          if (idx === 3) asTimers.push(setTimeout(function () {
+            asMainCur.style.opacity = 0; asMainBox.classList.remove('hijacked');
+            asEditor.disabled = false; asMainBadge.textContent = '恢复输入';
+            asStatus.textContent = '结束（刚才输入被打断 1.8s）';
+          }, 420));
+        }, p[0]));
+      });
+    }
+  });
+
+  // 02 Portless
+  var plCount = 0, plPort = 52596;
+  var plBadge = document.getElementById('pl-badge');
+  var plOldSt = document.getElementById('pl-old-st');
+  var plNewSt = document.getElementById('pl-new-st');
+  var plOldScr = document.getElementById('pl-old-screen');
+  var plNewScr = document.getElementById('pl-new-screen');
+  document.getElementById('pl-restart').addEventListener('click', function () {
+    plCount++; plPort = 41000 + Math.floor(Math.random() * 19000);
+    plBadge.className = 'status-pill ok'; plBadge.textContent = '重启 #' + plCount + ' · 新端口 :' + plPort;
+    plOldSt.className = 'status-pill err'; plOldSt.textContent = 'ERR_CONN_REFUSED';
+    plOldScr.className = 'pl-screen err';
+    plOldScr.innerHTML = '<div class="pl-screen-title">无法访问此网站</div><div class="pl-screen-sub">已漂移到 :' + plPort + '，旧标签报废</div>';
+    plNewSt.className = 'status-pill ok'; plNewSt.textContent = '200 OK';
+    plNewScr.className = 'pl-screen ok';
+    plNewScr.innerHTML = '<div class="pl-screen-title">页面正常 · 域名不变</div><div class="pl-screen-sub">login.app.localhost → :' + plPort + '</div>';
+  });
+  document.getElementById('pl-stop').addEventListener('click', function () {
+    plBadge.className = 'status-pill warn'; plBadge.textContent = '已停服注销';
+    plOldSt.className = 'status-pill err'; plOldSt.textContent = '已停止';
+    plOldScr.className = 'pl-screen err'; plOldScr.innerHTML = '<div class="pl-screen-title">进程退出</div><div class="pl-screen-sub">端口已释放</div>';
+    plNewSt.className = 'status-pill warn'; plNewSt.textContent = '404 已注销';
+    plNewScr.className = 'pl-screen warn'; plNewScr.innerHTML = '<div class="pl-screen-title">路由已清理</div><div class="pl-screen-sub">login.app.localhost 已注销</div>';
+  });
+  document.getElementById('pl-reset').addEventListener('click', function () {
+    plCount = 0; plPort = 52596;
+    plBadge.className = 'status-pill ok'; plBadge.textContent = '底层端口 :52596';
+    plOldSt.className = 'status-pill ok'; plOldSt.textContent = '200 OK';
+    plOldScr.className = 'pl-screen ok'; plOldScr.innerHTML = '<div class="pl-screen-title">页面正常</div><div class="pl-screen-sub">绑定旧端口 52596</div>';
+    plNewSt.className = 'status-pill ok'; plNewSt.textContent = '200 OK';
+    plNewScr.className = 'pl-screen ok'; plNewScr.innerHTML = '<div class="pl-screen-title">页面正常 · 域名不变</div><div class="pl-screen-sub">login.app.localhost → :52596</div>';
+  });
+
+  // 03 Worktree Cleaner
+  function wtInit() {
+    return [
+      { id: 'w0', branch: 'main', size: 1.4, safe: false, cleaned: false, checked: false, rec: '主工作区（受保护）' },
+      { id: 'w1', branch: 'feat/dashboard', size: 2.1, safe: true, cleaned: false, checked: false, rec: '已合入 main，可安全删' },
+      { id: 'w2', branch: 'fix/auth-token', size: 1.6, safe: true, cleaned: false, checked: false, rec: '已合入 main，可安全删' },
+      { id: 'w3', branch: 'feat/search-ui', size: 1.0, safe: false, cleaned: false, checked: false, rec: '2 处未提交改动，禁止删' },
+      { id: 'w4', branch: 'chore/old-cache', size: 0.5, safe: true, cleaned: false, checked: false, rec: '目录缺失（残留记录）' },
+    ];
+  }
+  var wtItems = wtInit();
+  var wtListEl = document.getElementById('wt-list');
+  var wtDiskEl = document.getElementById('wt-disk');
+  var wtBarEl = document.getElementById('wt-bar');
+  var wtCleanBtn = document.getElementById('wt-clean');
+  function renderWt() {
+    var rem = wtItems.filter(function (w) { return !w.cleaned; }).reduce(function (a, b) { return a + b.size; }, 0);
+    var reclaimed = 6.6 - rem;
+    var sel = wtItems.filter(function (w) { return w.checked && !w.cleaned; }).length;
+    wtCleanBtn.disabled = sel === 0;
+    wtBarEl.style.width = Math.max(8, (rem / 6.6) * 100) + '%';
+    wtDiskEl.className = 'status-pill ' + (reclaimed > 0 ? 'ok' : '');
+    wtDiskEl.textContent = reclaimed > 0 ? '剩余 ' + rem.toFixed(1) + ' GB（释放 ' + reclaimed.toFixed(1) + ' GB）' : '总占用 ' + rem.toFixed(1) + ' GB';
+    wtListEl.innerHTML = '<div class="wt-row head"><span></span><span>分支</span><span style="text-align:right;">占用</span><span class="wt-rec">状态建议</span></div>' +
+      wtItems.map(function (w) {
+        return '<div class="wt-row ' + (w.cleaned ? 'cleaned' : '') + '">' +
+          '<input type="checkbox" data-wt="' + w.id + '" ' + (w.checked ? 'checked' : '') + ' ' + ((!w.safe || w.cleaned) ? 'disabled' : '') + ' />' +
+          '<span class="wt-branch">' + w.branch + '</span>' +
+          '<span class="wt-size">' + w.size.toFixed(1) + ' GB</span>' +
+          '<span class="wt-rec" style="color:' + (w.cleaned ? 'var(--ink-3)' : (w.safe ? 'var(--ink)' : 'var(--ink-3)')) + '">' + (w.cleaned ? '已清理' : w.rec) + '</span>' +
+        '</div>';
+      }).join('');
+  }
+  wtListEl.addEventListener('change', function (e) {
+    var item = wtItems.find(function (x) { return x.id === e.target.dataset.wt; });
+    if (item && item.safe && !item.cleaned) { item.checked = e.target.checked; renderWt(); }
+  });
+  document.getElementById('wt-select-safe').addEventListener('click', function () {
+    wtItems.forEach(function (w) { if (w.safe && !w.cleaned) w.checked = true; });
+    renderWt();
+  });
+  wtCleanBtn.addEventListener('click', function () {
+    wtItems.forEach(function (w) { if (w.checked) { w.cleaned = true; w.checked = false; } });
+    renderWt(); toast('已清理所选工作区');
+  });
+  document.getElementById('wt-reset').addEventListener('click', function () { wtItems = wtInit(); renderWt(); });
+  renderWt();
+
+  // 04 Foremerge
+  var fmA = document.getElementById('fm-a');
+  var fmB = document.getElementById('fm-b');
+  var fmTerm = document.getElementById('fm-term');
+  function renderFm() {
+    if (fmA.value === 'replace_pay' && fmB.value === 'extend_pay') {
+      fmTerm.innerHTML = '<span class="fm-dim">$ foremerge --json conflicts check</span>\n{\n  "kind": "destructive_vs_additive",\n  "severity": <span class="fm-high">"HIGH"</span>,\n  "scope": "symbol:PaymentService",\n  "suggestion": "先对齐 PaymentProvider 契约再各自并行写码。"\n}\n<span class="fm-ok">✓ worktree-a dirty: no  ✓ worktree-b dirty: no</span>';
+    } else {
+      fmTerm.innerHTML = '<span class="fm-dim">$ foremerge --json conflicts check</span>\n{\n  "conflicts": [],\n  "status": <span class="fm-ok">"CLEAR"</span>\n}';
+    }
+  }
+  fmA.addEventListener('change', renderFm);
+  fmB.addEventListener('change', renderFm);
+  renderFm();
+
+  // 05 Storybook + axe-core
+  var sbState = 'default', sbScanned = false, sbFixed = false;
+  var sbPreview = document.getElementById('sb-preview');
+  var sbList = document.getElementById('sb-axe-list');
+  var sbPill = document.getElementById('sb-pill');
+  function renderSb() {
+    sbPreview.className = 'sb-preview' + (sbState === 'dark' ? ' dark-mode' : '') + (sbFixed ? ' fixed' : '');
+    if (sbState === 'loading') {
+      sbPreview.innerHTML = '<div class="sb-skel" style="width:58%"></div><div class="sb-skel" style="width:86%"></div><div class="sb-skel" style="width:40%;margin-bottom:0"></div>';
+    } else if (sbState === 'empty') {
+      sbPreview.innerHTML = '<div class="sb-card-title" style="margin-bottom:4px;">暂无运行记录</div><div class="sb-sub" style="margin-bottom:0;">点击右上角新建任务即可开始。</div>';
+    } else {
+      var ring = (sbScanned && !sbFixed) ? ' axe-ring' : '';
+      sbPreview.innerHTML =
+        '<div class="sb-card-head"><span class="sb-card-title">工单自动分流任务</span><button class="sb-icon-btn' + ring + '" type="button" aria-label="' + (sbFixed ? '关闭卡片' : '') + '">×</button></div>' +
+        '<div class="sb-sub' + ring + '">2 分钟前 · 耗时 14.2s · 3 个文件变更</div>' +
+        '<button class="btn primary" type="button" style="font-size:11.5px;padding:4px 10px;">查看变更</button>';
+    }
+    if (!sbScanned) {
+      sbPill.className = 'status-pill'; sbPill.textContent = '未扫描';
+      sbList.innerHTML = '<div class="axe-item">切左侧状态，或点「运行 axe-core」扫描无障碍问题。</div>';
+    } else if (sbState === 'loading' || sbState === 'empty' || sbFixed) {
+      sbPill.className = 'status-pill ok'; sbPill.textContent = '0 Violations';
+      sbList.innerHTML = '<div class="axe-item ok"><strong>Passed · 0 项违规</strong><br/>对比度 7.2:1，图标按钮已补齐 aria-label。</div>';
+    } else {
+      sbPill.className = 'status-pill err'; sbPill.textContent = '2 Violations';
+      sbList.innerHTML =
+        '<div class="axe-item err"><strong>color-contrast (Serious)</strong><br/>副标题对比度 2.1:1，低于 WCAG AA 4.5:1。</div>' +
+        '<div class="axe-item err"><strong>button-name (Critical)</strong><br/>图标按钮 × 缺少 aria-label，读屏器无法识别。</div>';
+    }
+  }
+  document.querySelectorAll('#sb-states .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sbState = b.dataset.st;
+      document.querySelectorAll('#sb-states .btn').forEach(function (x) { x.classList.toggle('active-seg', x === b); });
+      renderSb();
+    });
+  });
+  document.getElementById('sb-scan').addEventListener('click', function () { sbScanned = true; renderSb(); });
+  document.getElementById('sb-fix').addEventListener('click', function () { sbScanned = true; sbFixed = true; renderSb(); });
+  renderSb();
+
+  // 06 Playwright
+  var pwBox = document.getElementById('pw-box');
+  var pwRange = document.getElementById('pw-range');
+  var pwOverlay = document.getElementById('pw-diff-overlay');
+  var pwS = document.getElementById('pw-mode-slider');
+  var pwD = document.getElementById('pw-mode-diff');
+  pwRange.addEventListener('input', function () { pwBox.style.setProperty('--split', pwRange.value + '%'); });
+  pwS.addEventListener('click', function () { pwS.classList.add('active-seg'); pwD.classList.remove('active-seg'); pwOverlay.classList.remove('show'); });
+  pwD.addEventListener('click', function () { pwD.classList.add('active-seg'); pwS.classList.remove('active-seg'); pwOverlay.classList.add('show'); });
+
+  // 07 git-spice
+  var gsData = [
+    { id: 'MR #1', title: '数据模型与迁移', lines: '+110', sha: 'a1c402', state: 'synced' },
+    { id: 'MR #2', title: '后端接口实现',   lines: '+240', sha: '7f29b1', state: 'synced' },
+    { id: 'MR #3', title: '前端页面交互',   lines: '+190', sha: '9e03d4', state: 'synced' },
+  ];
+  var gsStackEl = document.getElementById('gs-stack');
+  var gsStatusEl = document.getElementById('gs-status');
+  var gsTermEl = document.getElementById('gs-term');
+  var gsRestackBtn = document.getElementById('gs-restack');
+  var gsRev = 1;
+  function renderGs() {
+    gsStackEl.innerHTML = gsData.map(function (m, i) {
+      return '<div class="gs-node indent-' + i + ' ' + m.state + '">' +
+        '<div class="gs-left"><strong>' + m.id + '</strong><span>' + m.title + '</span><span class="gs-sha">' + m.sha + '</span></div>' +
+        '<span class="status-pill ' + (m.state === 'stale' ? 'warn' : 'ok') + '">' + (m.state === 'stale' ? '需 restack' : m.lines) + '</span>' +
+      '</div>';
+    }).join('');
+  }
+  document.getElementById('gs-amend').addEventListener('click', function () {
+    gsRev++; gsData[0].sha = 'b4e' + gsRev + '1f';
+    gsData[1].state = 'stale'; gsData[2].state = 'stale';
+    gsRestackBtn.disabled = false;
+    gsStatusEl.className = 'status-pill warn'; gsStatusEl.textContent = 'MR #2、#3 待重排';
+    gsTermEl.textContent = '$ git commit --amend # 修改 MR #1\nINF feat/schema -> ' + gsData[0].sha + '\nWRN feat/api needs restack\nWRN feat/ui  needs restack';
+    renderGs();
+  });
+  gsRestackBtn.addEventListener('click', function () {
+    gsRestackBtn.disabled = true; gsTermEl.textContent = '$ gs repo restack';
+    setTimeout(function () {
+      gsData[1].sha = 'c8a' + gsRev + '2e'; gsData[1].state = 'synced';
+      gsTermEl.textContent += '\nINF feat/api -> ' + gsData[1].sha; renderGs();
+    }, 240);
+    setTimeout(function () {
+      gsData[2].sha = 'd9f' + gsRev + '7a'; gsData[2].state = 'synced';
+      gsTermEl.textContent += '\nINF feat/ui  -> ' + gsData[2].sha + '\n✓ 3/3 synced';
+      gsStatusEl.className = 'status-pill ok'; gsStatusEl.textContent = '已自动 rebase'; renderGs();
+    }, 560);
+  });
+  renderGs();
+
+  // 08 tbls
+  var sqlCol = document.getElementById('sql-col');
+  var sqlTbl = document.getElementById('sql-tbl');
+  var tblsBoxes = document.getElementById('tbls-er-boxes');
+  var tblsCi = document.getElementById('tbls-ci');
+  var tblsSyncBtn = document.getElementById('tbls-sync');
+  var syncedCol = false, syncedTbl = false;
+  function renderTbls() {
+    var c = sqlCol.checked, t = sqlTbl.checked;
+    var drift = (c !== syncedCol) || (t !== syncedTbl);
+    tblsSyncBtn.disabled = !drift;
+    tblsCi.className = 'status-pill ' + (drift ? 'err' : 'ok');
+    tblsCi.textContent = drift ? 'CI Exit 1：文档未同步' : 'CI: tbls diff 通过';
+    tblsBoxes.innerHTML =
+      '<div class="er-box"><div class="er-head">users</div><div class="er-col">id BIGINT PK</div><div class="er-col">name TEXT</div></div>' +
+      '<div class="er-box ' + (c ? 'new-highlight' : '') + '"><div class="er-head">runs</div><div class="er-col">id BIGINT PK</div><div class="er-col">user_id FK</div>' + (c ? '<div class="er-col added">+ model TEXT</div>' : '') + '</div>' +
+      (t ? '<div class="er-box new-highlight"><div class="er-head">attachments</div><div class="er-col added">+ id BIGINT PK</div><div class="er-col added">+ run_id FK</div></div>' : '');
+  }
+  sqlCol.addEventListener('change', renderTbls);
+  sqlTbl.addEventListener('change', renderTbls);
+  tblsSyncBtn.addEventListener('click', function () {
+    syncedCol = sqlCol.checked; syncedTbl = sqlTbl.checked;
+    renderTbls(); toast('tbls doc 已同步');
+  });
+  renderTbls();
+})();
+</script>

@@ -1,0 +1,88 @@
+---
+import '../styles/eink.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  markdownUrl?: string;
+}
+
+const { title, description = '个人技术笔记与 Agent 工具记录', markdownUrl } = Astro.props;
+const pathname = Astro.url.pathname;
+const isTools = pathname.startsWith('/tools');
+const isPosts = pathname.startsWith('/posts');
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-eink="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="alternate" type="application/rss+xml" title="xzthemeofsss RSS" href="/rss.xml" />
+  <link rel="describedby" type="text/markdown" href="/llms.txt" />
+  {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
+  <script is:inline>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('mode');
+        var saved = localStorage.getItem('eink-mode');
+        var mode = q === 'invert' || q === 'paper' ? q : saved === 'invert' ? 'invert' : 'paper';
+        document.documentElement.setAttribute('data-eink', mode);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <nav class="top-nav" aria-label="主导航">
+    <div class="top-nav-inner">
+      <a class="brand" href="/">xzthemeofsss</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="/posts/" class={isPosts ? 'current' : undefined}>文章</a>
+          <a href="/tools/" class={isTools ? 'current' : undefined}>Agent 工具</a>
+        </div>
+        <button class="invert-btn" id="eink-toggle" type="button" aria-label="切换夜间反白">
+          <span class="invert-dot"></span><span id="eink-label">夜间反白</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="shell" id="top">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 xzthemeofsss</span>
+    <div class="footer-links">
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="https://github.com/xzthemeofsss" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('eink-toggle');
+      var label = document.getElementById('eink-label');
+      function syncLabel() {
+        var inv = document.documentElement.getAttribute('data-eink') === 'invert';
+        if (label) label.textContent = inv ? '日间纸墨' : '夜间反白';
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-eink') === 'invert' ? 'paper' : 'invert';
+          document.documentElement.setAttribute('data-eink', next);
+          try { localStorage.setItem('eink-mode', next); } catch (e) {}
+          syncLabel();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

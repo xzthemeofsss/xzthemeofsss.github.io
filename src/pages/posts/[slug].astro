@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
+const mdUrl = `/posts/${post.id}.md`;
+---
+
+<BaseLayout
+  title={`${post.data.title} · xzthemeofsss`}
+  description={post.data.description}
+  markdownUrl={mdUrl}
+>
+  <article>
+    <header class="article-head">
+      <div class="article-meta">
+        <time datetime={fmtDate(post.data.date)}>{fmtDate(post.data.date)}</time>
+        {post.data.tags.map((tag) => <span>#{tag}</span>)}
+      </div>
+      <h1>{post.data.title}</h1>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="article-foot">
+      <a href="/posts/">← 返回文章列表</a>
+      <a href={mdUrl}>Markdown 原文 (.md)</a>
+    </footer>
+  </article>
+</BaseLayout>
