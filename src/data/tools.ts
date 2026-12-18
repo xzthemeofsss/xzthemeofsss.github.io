@@ -156,7 +156,7 @@ export function renderToolsMarkdown(): string {
   const lines: string[] = [
     '# Agent 工具',
     '',
-    '整理了 8 个日常顺手的 Agent 开发工具。',
+    '自己在用的 8 个 Agent 开发辅助工具。',
     '',
   ];
 
