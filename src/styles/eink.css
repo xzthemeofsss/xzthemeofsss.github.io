@@ -122,20 +122,19 @@ body {
   appearance: none;
   border: none;
   background: transparent;
-  color: var(--ink-2);
-  width: 32px;
-  height: 32px;
+  color: var(--ink);
+  width: 33px;
+  height: 33px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--r-card);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 .theme-icon-btn:hover {
   background: var(--surface-2);
-  color: var(--ink);
 }
 .theme-icon-btn .icon-sun { display: none; }
 .theme-icon-btn .icon-moon { display: block; }
