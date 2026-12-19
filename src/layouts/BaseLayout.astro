@@ -1,6 +1,7 @@
 ---
 import '../styles/eink.css';
 import DotMatrix from '../components/DotMatrix.astro';
+import { SITE_CONFIG } from '../site.config';
 
 interface Props {
   title: string;
@@ -18,9 +19,14 @@ const {
   ogImage = '/og-cover.png',
 } = Astro.props;
 
-const siteOrigin = (Astro.site?.toString() ?? 'https://xzthemeofsss.github.io').replace(/\/$/, '');
+const siteOrigin = (Astro.site?.toString() ?? SITE_CONFIG.url).replace(/\/$/, '');
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const ogImageUrl = new URL(ogImage, siteOrigin).toString();
+const cfAnalyticsToken = (
+  import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ||
+  SITE_CONFIG.cloudflareAnalyticsToken ||
+  ''
+).trim();
 
 const moonGrid = [
   '0011000',
@@ -51,8 +57,7 @@ const sunGrid = [
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
-  <meta name="theme-color" content="#eaeae3" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" id="meta-theme-color" content="#eaeae3" />
   <meta name="apple-mobile-web-app-title" content="NinePointEight" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
@@ -83,6 +88,8 @@ const sunGrid = [
         var saved = localStorage.getItem('eink-mode');
         var mode = q === 'invert' || q === 'paper' ? q : saved === 'invert' ? 'invert' : 'paper';
         document.documentElement.setAttribute('data-eink', mode);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', mode === 'invert' ? '#191916' : '#eaeae3');
       } catch (e) {}
     })();
   </script>
@@ -125,10 +132,19 @@ const sunGrid = [
         btn.addEventListener('click', function () {
           var next = document.documentElement.getAttribute('data-eink') === 'invert' ? 'paper' : 'invert';
           document.documentElement.setAttribute('data-eink', next);
+          var m = document.getElementById('meta-theme-color');
+          if (m) m.setAttribute('content', next === 'invert' ? '#191916' : '#eaeae3');
           try { localStorage.setItem('eink-mode', next); } catch (e) {}
         });
       }
     })();
   </script>
+  {cfAnalyticsToken && (
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+    ></script>
+  )}
 </body>
 </html>
