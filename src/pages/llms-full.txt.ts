@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { renderToolsMarkdown } from '../data/tools';
+import { SITE_CONFIG } from '../site.config';
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = (site?.toString() ?? 'https://xzthemeofsss.github.io').replace(/\/$/, '');
+  const base = (site?.toString() ?? SITE_CONFIG.url).replace(/\/$/, '');
   const posts = (await getCollection('posts', ({ data }) => !data.draft))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 

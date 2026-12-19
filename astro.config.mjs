@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://xzthemeofsss.github.io',
+  site: process.env.SITE_URL || 'https://neight.me',
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {

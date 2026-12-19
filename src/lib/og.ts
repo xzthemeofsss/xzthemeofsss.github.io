@@ -379,3 +379,216 @@ export async function renderPostOgPng(input: PostOgInput): Promise<Uint8Array> {
   });
   return resvg.render().asPng();
 }
+
+export async function renderSiteOgPng(host: string): Promise<Uint8Array> {
+  const monoText = `${host} m/s² © 2026 NinePointEight llms.txt · RSS`;
+  const serifText = 'NinePointEight';
+
+  const [serifBold, monoReg, monoBold] = await Promise.all([
+    loadGoogleFontSubset('Noto Serif SC', 700, serifText),
+    loadGoogleFontSubset('JetBrains Mono', 400, monoText),
+    loadGoogleFontSubset('JetBrains Mono', 700, monoText),
+  ]);
+
+  const brandDots = dotMatrixDataUri('9.8', {
+    pitch: 22,
+    onR: 8.4,
+    offR: 6.1,
+    color: '#111110',
+    offOpacity: 0.14,
+  });
+
+  const moonGrid = [
+    '0011000',
+    '0110000',
+    '1110000',
+    '1110000',
+    '1111001',
+    '0111110',
+    '0011100',
+  ];
+  const mPitch = 6.2;
+  const moonCircles: string[] = [];
+  for (let r = 0; r < moonGrid.length; r++) {
+    for (let c = 0; c < moonGrid[r].length; c++) {
+      const on = moonGrid[r][c] === '1';
+      moonCircles.push(
+        `<circle cx="${(mPitch / 2 + c * mPitch).toFixed(2)}" cy="${(mPitch / 2 + r * mPitch).toFixed(2)}" r="${on ? 2.35 : 1.7}" fill="#111110"${on ? '' : ' opacity="0.14"'}/>`
+      );
+    }
+  }
+  const moonSize = Math.ceil(moonGrid.length * mPitch);
+  const moonSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${moonSize}" height="${moonSize}" viewBox="0 0 ${moonSize} ${moonSize}">${moonCircles.join('')}</svg>`;
+  const moonSrc = `data:image/svg+xml;base64,${Buffer.from(moonSvg).toString('base64')}`;
+
+  const paperBg = dotPatternDataUri('#f3f3ee');
+  const bandBg = dotPatternDataUri('#eaeae3');
+
+  const element = {
+    type: 'div',
+    props: {
+      style: {
+        width: '1200px',
+        height: '630px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        backgroundColor: '#f3f3ee',
+        backgroundImage: paperBg,
+        color: '#111110',
+        fontFamily: 'Noto Serif SC',
+      },
+      children: [
+        {
+          type: 'div',
+          props: {
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '28px 72px',
+              backgroundColor: '#eaeae3',
+              backgroundImage: bandBg,
+            },
+            children: [
+              {
+                type: 'span',
+                props: {
+                  style: {
+                    fontFamily: 'JetBrains Mono',
+                    fontSize: '22px',
+                    fontWeight: 400,
+                    color: '#2c2c29',
+                  },
+                  children: host,
+                },
+              },
+              {
+                type: 'img',
+                props: { src: moonSrc, width: moonSize, height: moonSize },
+              },
+            ],
+          },
+        },
+        {
+          type: 'div',
+          props: {
+            style: {
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              flex: 1,
+              padding: '36px 72px',
+              gap: '32px',
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: { display: 'flex', alignItems: 'flex-end', gap: '28px' },
+                  children: [
+                    {
+                      type: 'img',
+                      props: { src: brandDots.src, width: brandDots.width, height: brandDots.height },
+                    },
+                    {
+                      type: 'span',
+                      props: {
+                        style: {
+                          fontFamily: 'JetBrains Mono',
+                          fontSize: '42px',
+                          fontWeight: 700,
+                          color: '#64645d',
+                          lineHeight: 1,
+                          paddingBottom: '6px',
+                        },
+                        children: 'm/s²',
+                      },
+                    },
+                  ],
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    width: '100%',
+                    height: '2px',
+                    borderBottom: '2px dotted rgba(17, 17, 16, 0.28)',
+                  },
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    fontFamily: 'Noto Serif SC',
+                    fontSize: '38px',
+                    fontWeight: 700,
+                    color: '#111110',
+                    letterSpacing: '-0.01em',
+                  },
+                  children: 'NinePointEight',
+                },
+              },
+            ],
+          },
+        },
+        {
+          type: 'div',
+          props: {
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '22px 72px',
+              backgroundColor: '#eaeae3',
+              backgroundImage: bandBg,
+            },
+            children: [
+              {
+                type: 'span',
+                props: {
+                  style: {
+                    fontFamily: 'JetBrains Mono',
+                    fontSize: '18px',
+                    fontWeight: 400,
+                    color: '#64645d',
+                  },
+                  children: '© 2026 NinePointEight',
+                },
+              },
+              {
+                type: 'span',
+                props: {
+                  style: {
+                    fontFamily: 'JetBrains Mono',
+                    fontSize: '18px',
+                    fontWeight: 400,
+                    color: '#2c2c29',
+                  },
+                  children: 'llms.txt · RSS',
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+  };
+
+  const svg = await satori(element as any, {
+    width: 1200,
+    height: 630,
+    fonts: [
+      { name: 'Noto Serif SC', data: serifBold, weight: 700, style: 'normal' },
+      { name: 'JetBrains Mono', data: monoReg, weight: 400, style: 'normal' },
+      { name: 'JetBrains Mono', data: monoBold, weight: 700, style: 'normal' },
+    ],
+  });
+
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1200 },
+  });
+  return resvg.render().asPng();
+}

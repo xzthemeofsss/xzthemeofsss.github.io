@@ -1,5 +1,6 @@
 ---
-const canonical = new URL('/posts/agent-tools/', Astro.site ?? 'https://xzthemeofsss.github.io').toString();
+import { SITE_CONFIG } from '../site.config';
+const canonical = new URL('/posts/agent-tools/', Astro.site ?? SITE_CONFIG.url).toString();
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
