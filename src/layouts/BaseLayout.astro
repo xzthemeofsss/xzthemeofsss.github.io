@@ -6,9 +6,21 @@ interface Props {
   title: string;
   description?: string;
   markdownUrl?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
 }
 
-const { title, description = '个人博客', markdownUrl } = Astro.props;
+const {
+  title,
+  description = '个人博客',
+  markdownUrl,
+  ogType = 'website',
+  ogImage = '/og-cover.png',
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() ?? 'https://xzthemeofsss.github.io').replace(/\/$/, '');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL(ogImage, siteOrigin).toString();
 
 const moonGrid = [
   '0011000',
@@ -38,7 +50,27 @@ const sunGrid = [
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta name="theme-color" content="#eaeae3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-title" content="9.8 m/s²" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:site_name" content="9.8 m/s²" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
   <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://fontsapi.zeoseven.com/285/main/result.css" />
   <link rel="alternate" type="application/rss+xml" title="9.8 m/s² RSS" href="/rss.xml" />

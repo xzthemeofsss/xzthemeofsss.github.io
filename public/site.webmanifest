@@ -1,0 +1,21 @@
+{
+  "name": "9.8 m/s²",
+  "short_name": "9.8 m/s²",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f3ee",
+  "theme_color": "#eaeae3",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
