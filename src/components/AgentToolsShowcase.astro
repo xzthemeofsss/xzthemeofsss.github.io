@@ -39,7 +39,7 @@ const t6 = byId.t6;
     </div>
     <figure class="demo-figure" data-card="t1">
       <div class="demo-bar">
-        <span class="demo-hint"><i class="live-dot"></i>在左框打字</span>
+        <span class="demo-hint"><i class="live-dot"></i>在输入框打字</span>
       </div>
       <div class="demo-body">
         <div class="ctrl-row">
@@ -47,7 +47,7 @@ const t6 = byId.t6;
             <button class="btn active-seg" id="as-mode-normal" type="button">① 普通模式（无虚拟屏）</button>
             <button class="btn" id="as-mode-virtual" type="button">② 开启 Agent Screen</button>
           </div>
-          <span class="status-pill warn" id="as-status">左框打字触发</span>
+          <span class="status-pill warn" id="as-status">输入框打字触发</span>
         </div>
         <div class="as-grid">
           <div class="mac-win" id="as-main-screen">
@@ -575,9 +575,9 @@ const t6 = byId.t6;
     asMainBadge.textContent = '可正常输入';
     asVirtBadge.textContent = asVirtual ? '已分配虚拟屏' : '未启用';
     asStatus.className = 'status-pill ' + (asVirtual ? 'ok' : 'warn');
-    asStatus.textContent = asVirtual ? '左框打字，右侧并行' : '左框打字触发';
+    asStatus.textContent = asVirtual ? '主屏打字，虚拟屏并行' : '输入框打字触发';
     asLog.textContent = asVirtual
-      ? 'Virtual Display #1 已就绪 · 你在左框打字时，Agent 在这里后台操作'
+      ? 'Virtual Display #1 已就绪 · 主屏打字时，Agent 在这里后台操作'
       : '未启用虚拟屏 · Agent 会直接在你的主屏上抢鼠标';
   }
 
@@ -886,7 +886,7 @@ const t6 = byId.t6;
     }
     if (!sbScanned) {
       sbPill.className = 'status-pill'; sbPill.textContent = '未扫描';
-      sbList.innerHTML = '<div class="axe-item">切左侧状态，或点「运行 axe-core」扫描无障碍问题。</div>';
+      sbList.innerHTML = '<div class="axe-item">切换组件状态，或点「运行 axe-core」扫描无障碍问题。</div>';
     } else if (sbState === 'loading' || sbState === 'empty' || sbFixed) {
       sbPill.className = 'status-pill ok'; sbPill.textContent = '0 Violations';
       sbList.innerHTML = '<div class="axe-item ok"><strong>Passed · 0 项违规</strong><br/>对比度 7.2:1，图标按钮已补齐 aria-label。</div>';
