@@ -7,7 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   const lines = [
-    '# 9.8 m/s²',
+    '# NinePointEight',
     '',
     '## 文章',
     '',
