@@ -12,5 +12,5 @@ export const SITE_CONFIG = {
    * 填入 Cloudflare Dashboard -> Web Analytics 拿到的 32 位 token，
    * 或在 GitHub Repo Variables 中配置 PUBLIC_CF_ANALYTICS_TOKEN，留空则不注入脚本。
    */
-  cloudflareAnalyticsToken: '',
+  cloudflareAnalyticsToken: 'b60fbd81910240ba8bb26244e1d923ff',
 } as const;
